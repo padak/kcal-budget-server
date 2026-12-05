@@ -1,0 +1,30 @@
+name = "kcal-budget-server"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+# Explicit, so wrangler does not warn: the phones use the workers.dev address; no preview URLs.
+workers_dev = true
+preview_urls = false
+
+# Provider layer is swappable: change MODEL to switch models.
+# EFFORT trades quality for latency (target: < 15 s per photo).
+[vars]
+MODEL = "claude-opus-5-5"
+EFFORT = "low"
+# Prices in USD per million tokens (Claude Opus 5.5, 5-minute cache writes).
+# Used to cost every request; the worker answers 500 when one is missing.
+PRICE_INPUT_PER_MTOK = "4"
+PRICE_OUTPUT_PER_MTOK = "20"
+PRICE_CACHE_READ_PER_MTOK = "0.2"
+PRICE_CACHE_WRITE_PER_MTOK = "5"
+
+# Workers Logs: keeps the one-line JSON log of every estimate (no user content).
+[observability]
+enabled = true
+
+# Deploy your own server: `node scripts/setup.mjs` does all of this (token, deploy, smoke test, setup QR).
+# By hand (run inside proxy/):
+#   1. npx wrangler login
+#   2. npx wrangler secret put ANTHROPIC_API_KEY
+#   3. npx wrangler secret put PROXY_TOKEN        (long random string; same value goes into the app)
+#   4. npx wrangler deploy
+# Local dev: put the two secrets in proxy/.dev.vars (gitignored), then `npm run dev`.

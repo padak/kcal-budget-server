@@ -1,0 +1,4918 @@
+{
+  "comment": "Raw model output (\"output\" is serialized with JSON.stringify; \"text\" is used verbatim) -> the accepted estimate (normalized totals, sanitized quality) or \"invalid\" (the attempt fails and is retried once). \"leftovers_previous\" marks a leftovers correction and holds the served meal's previous estimate.",
+  "cases": [
+    {
+      "name": "valid_totals_agree",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      }
+    },
+    {
+      "name": "unknown_keys_are_stripped",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12,
+            "note": "y"
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0,
+          "extra": 1
+        },
+        "extra_top": "x"
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      }
+    },
+    {
+      "name": "totals_within_tolerance_kept",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 382,
+          "protein_g": 21,
+          "carbs_g": 28,
+          "fat_g": 19
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 382,
+          "protein_g": 21,
+          "carbs_g": 28,
+          "fat_g": 19
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "kcal_off_by_more_than_2_recomputed",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 382.5,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "protein_off_by_more_than_1_recomputes_all_totals",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 381,
+          "protein_g": 21.5,
+          "carbs_g": 29.5,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "recomputed_totals_round_to_tenths",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "a",
+            "grams": 10,
+            "kcal": 100.25,
+            "protein_g": 0.1,
+            "carbs_g": 0.2,
+            "fat_g": 1.04
+          },
+          {
+            "name": "b",
+            "grams": null,
+            "kcal": 50.13,
+            "protein_g": 0.2,
+            "carbs_g": 0.1,
+            "fat_g": 2.03
+          }
+        ],
+        "total": {
+          "kcal": 10,
+          "protein_g": 0,
+          "carbs_g": 0,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 100,
+          "high": 200
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "a",
+            "grams": 10,
+            "kcal": 100.25,
+            "protein_g": 0.1,
+            "carbs_g": 0.2,
+            "fat_g": 1.04
+          },
+          {
+            "name": "b",
+            "grams": null,
+            "kcal": 50.13,
+            "protein_g": 0.2,
+            "carbs_g": 0.1,
+            "fat_g": 2.03
+          }
+        ],
+        "total": {
+          "kcal": 150.4,
+          "protein_g": 0.3,
+          "carbs_g": 0.3,
+          "fat_g": 3.1
+        },
+        "kcal_range": {
+          "low": 100,
+          "high": 200
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "kcal_range_swapped",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 450,
+          "high": 330
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "kcal_range_extended_to_contain_total",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 400,
+          "high": 420
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 380,
+          "high": 420
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "kcal_range_extended_after_recompute",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 100,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 90,
+          "high": 110
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 90,
+          "high": 380
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "not_food_empty_items_totals_untouched",
+      "output": {
+        "is_food": false,
+        "title": "",
+        "items": [],
+        "total": {
+          "kcal": 0,
+          "protein_g": 0,
+          "carbs_g": 0,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 0,
+          "high": 0
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": null
+      },
+      "expected": {
+        "is_food": false,
+        "title": "",
+        "items": [],
+        "total": {
+          "kcal": 0,
+          "protein_g": 0,
+          "carbs_g": 0,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 0,
+          "high": 0
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "empty_items_keep_stated_totals",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [],
+        "total": {
+          "kcal": 250,
+          "protein_g": 10,
+          "carbs_g": 20,
+          "fat_g": 5
+        },
+        "kcal_range": {
+          "low": 200,
+          "high": 300
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [],
+        "total": {
+          "kcal": 250,
+          "protein_g": 10,
+          "carbs_g": 20,
+          "fat_g": 5
+        },
+        "kcal_range": {
+          "low": 200,
+          "high": 300
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "matched_favorite_and_question_strings",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": "fav-1",
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": "Celá porce, nebo půlka?"
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": "fav-1",
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": "Celá porce, nebo půlka?",
+        "quality": null
+      }
+    },
+    {
+      "name": "missing_grams_invalid_in_output",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "missing_matched_favorite_id_invalid_in_output",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "missing_question_invalid_in_output",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ]
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "null_title_invalid",
+      "output": {
+        "is_food": true,
+        "title": null,
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "null_kcal_invalid",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": null,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "negative_item_kcal_invalid",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": -1,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "string_number_invalid",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": "380",
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "is_food_as_number_invalid",
+      "output": {
+        "is_food": 1,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "confidence_unknown_invalid",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "very high",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "items_not_array_invalid",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": {
+          "name": "x"
+        },
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "item_as_array_invalid",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          [
+            1,
+            2
+          ]
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "assumptions_with_number_invalid",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "a",
+          1
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "kcal_range_missing_high_invalid",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 1
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "top_level_array_invalid",
+      "output": [
+        {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        }
+      ],
+      "expected": "invalid"
+    },
+    {
+      "name": "top_level_null_invalid",
+      "output": null,
+      "expected": "invalid"
+    },
+    {
+      "name": "not_json_text_invalid",
+      "text": "Here is the estimate: {",
+      "expected": "invalid"
+    },
+    {
+      "name": "empty_text_invalid",
+      "text": "",
+      "expected": "invalid"
+    },
+    {
+      "name": "json_with_trailing_prose_invalid",
+      "text": "{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null} Done.",
+      "expected": "invalid"
+    },
+    {
+      "name": "json_with_surrounding_whitespace_valid",
+      "text": "\n  {\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null} \n",
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "overflowing_core_number_invalid",
+      "text": "{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":1e400,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null}",
+      "expected": "invalid"
+    },
+    {
+      "name": "duplicate_key_last_wins",
+      "text": "{\"is_food\":true,\"title\":\"first\",\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null}",
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "quality_missing_is_null",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "quality_null_is_null",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "quality_all_null_kept_as_all_null",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": null,
+          "fiber_g": null,
+          "free_sugar_g": null,
+          "sat_fat_g": null,
+          "salt_g": null,
+          "veg_fruit_legume_g": null,
+          "alcohol_g": null
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": null,
+          "fiber_g": null,
+          "free_sugar_g": null,
+          "sat_fat_g": null,
+          "salt_g": null,
+          "veg_fruit_legume_g": null,
+          "alcohol_g": null
+        }
+      }
+    },
+    {
+      "name": "quality_missing_fields_become_null",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "fiber_g": 3
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": null,
+          "fiber_g": 3,
+          "free_sugar_g": null,
+          "sat_fat_g": null,
+          "salt_g": null,
+          "veg_fruit_legume_g": null,
+          "alcohol_g": null
+        }
+      }
+    },
+    {
+      "name": "quality_negative_fiber_drops_quality",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": -0.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "quality_nova_5_drops_quality",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 5,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "quality_nova_fraction_drops_quality",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 2.5,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "quality_nova_float_integral_kept",
+      "text": "{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":{\"nova_group\":3.0,\"fiber_g\":2.5,\"free_sugar_g\":1,\"sat_fat_g\":7.5,\"salt_g\":1.2,\"veg_fruit_legume_g\":0,\"alcohol_g\":0}}",
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      }
+    },
+    {
+      "name": "quality_nova_string_drops_quality",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": "3",
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "quality_salt_boolean_drops_quality",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": true,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "quality_as_string_is_null",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": "unknown"
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "quality_as_array_is_null",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": [
+          {
+            "nova_group": 3,
+            "fiber_g": 2.5,
+            "free_sugar_g": 1,
+            "sat_fat_g": 7.5,
+            "salt_g": 1.2,
+            "veg_fruit_legume_g": 0,
+            "alcohol_g": 0
+          }
+        ]
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "quality_overflowing_number_drops_quality",
+      "text": "{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":{\"nova_group\":3,\"fiber_g\":1e400,\"free_sugar_g\":1,\"sat_fat_g\":7.5,\"salt_g\":1.2,\"veg_fruit_legume_g\":0,\"alcohol_g\":0}}",
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "quality_unknown_keys_stripped",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0,
+          "protein_quality": "high"
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      }
+    },
+    {
+      "name": "alcohol_at_cap_kept",
+      "output": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 2300,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 2300,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 2000,
+          "high": 2600
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 320
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 2300,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 2300,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 2000,
+          "high": 2600
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 320
+        }
+      }
+    },
+    {
+      "name": "alcohol_over_cap_becomes_null_keeps_other_facts",
+      "output": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 2400,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 2400,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 2000,
+          "high": 2600
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 320.5
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 2400,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 2400,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 2000,
+          "high": 2600
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": null
+        }
+      }
+    },
+    {
+      "name": "alcohol_string_becomes_null",
+      "output": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 190,
+          "high": 240
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": "20"
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 190,
+          "high": 240
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": null
+        }
+      }
+    },
+    {
+      "name": "alcohol_negative_becomes_null",
+      "output": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 190,
+          "high": 240
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": -1
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 190,
+          "high": 240
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": null
+        }
+      }
+    },
+    {
+      "name": "alcohol_missing_becomes_null",
+      "output": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 190,
+          "high": 240
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 190,
+          "high": 240
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": null
+        }
+      }
+    },
+    {
+      "name": "alcohol_overflowing_becomes_null",
+      "text": "{\"is_food\":true,\"title\":\"Pivo\",\"items\":[{\"name\":\"pivo\",\"grams\":500,\"kcal\":215,\"protein_g\":2.5,\"carbs_g\":18,\"fat_g\":0}],\"total\":{\"kcal\":215,\"protein_g\":2.5,\"carbs_g\":18,\"fat_g\":0},\"kcal_range\":{\"low\":190,\"high\":240},\"confidence\":\"high\",\"matched_favorite_id\":null,\"assumptions\":[],\"question\":null,\"quality\":{\"nova_group\":3,\"fiber_g\":2.5,\"free_sugar_g\":1,\"sat_fat_g\":0,\"salt_g\":1.2,\"veg_fruit_legume_g\":0,\"alcohol_g\":1e400}}",
+      "expected": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 190,
+          "high": 240
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": null
+        }
+      }
+    },
+    {
+      "name": "alcohol_energy_at_kcal_plus_5_kept",
+      "output": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 190,
+          "high": 240
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 31.428571428571427
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 190,
+          "high": 240
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 31.428571428571427
+        }
+      }
+    },
+    {
+      "name": "alcohol_energy_above_kcal_plus_5_becomes_null",
+      "output": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 190,
+          "high": 240
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 31.5
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 190,
+          "high": 240
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": null
+        }
+      }
+    },
+    {
+      "name": "alcohol_checked_against_normalized_kcal",
+      "output": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 1000,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 900,
+          "high": 1100
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 100
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Pivo",
+        "items": [
+          {
+            "name": "pivo",
+            "grams": 500,
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 215,
+          "protein_g": 2.5,
+          "carbs_g": 18,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 215,
+          "high": 1100
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 0,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": null
+        }
+      }
+    },
+    {
+      "name": "free_sugar_at_carbs_plus_half_kept",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 29.5,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 29.5,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      }
+    },
+    {
+      "name": "free_sugar_above_carbs_drops_quality",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 29.6,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "sat_fat_above_fat_drops_quality",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 20.6,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "sat_fat_checked_against_normalized_fat",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 30
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 25,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "veg_within_110_percent_of_grams_kept",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 198,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 198,
+          "alcohol_g": 0
+        }
+      }
+    },
+    {
+      "name": "veg_above_110_percent_of_grams_drops_quality",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 198.1,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "veg_check_skipped_when_an_item_has_null_grams",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": null,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 5000,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": null,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 5000,
+          "alcohol_g": 0
+        }
+      }
+    },
+    {
+      "name": "veg_check_skipped_without_items",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 5000,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": {
+          "nova_group": 3,
+          "fiber_g": 2.5,
+          "free_sugar_g": 1,
+          "sat_fat_g": 7.5,
+          "salt_g": 1.2,
+          "veg_fruit_legume_g": 5000,
+          "alcohol_g": 0
+        }
+      }
+    },
+    {
+      "name": "leftovers_less_than_served_ok",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 60,
+            "kcal": 90,
+            "protein_g": 7.5,
+            "carbs_g": 0.5,
+            "fat_g": 6
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 290,
+          "protein_g": 12.5,
+          "carbs_g": 28.5,
+          "fat_g": 14
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "leftovers_previous": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 60,
+            "kcal": 90,
+            "protein_g": 7.5,
+            "carbs_g": 0.5,
+            "fat_g": 6
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 290,
+          "protein_g": 12.5,
+          "carbs_g": 28.5,
+          "fat_g": 14
+        },
+        "kcal_range": {
+          "low": 290,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "leftovers_at_previous_plus_30_ok",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 210,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 410,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "leftovers_previous": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 210,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 410,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "leftovers_above_previous_plus_30_invalid",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 210.5,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 410.5,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "leftovers_previous": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "leftovers_slack_is_5_percent_for_big_meals",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 850,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 1050,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 900,
+          "high": 1100
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "leftovers_previous": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 1000,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 850,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 1050,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 900,
+          "high": 1100
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "leftovers_above_5_percent_invalid",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 851,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 1051,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 900,
+          "high": 1100
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "leftovers_previous": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 1000,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "leftovers_checked_on_normalized_totals",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 500,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 300,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "leftovers_previous": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "leftovers_nothing_eaten_zero_total_ok",
+      "output": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 0,
+            "kcal": 0,
+            "protein_g": 0,
+            "carbs_g": 0,
+            "fat_g": 0
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 0,
+            "kcal": 0,
+            "protein_g": 0,
+            "carbs_g": 0,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 0,
+          "protein_g": 0,
+          "carbs_g": 0,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 0,
+          "high": 0
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "leftovers_previous": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 0,
+            "kcal": 0,
+            "protein_g": 0,
+            "carbs_g": 0,
+            "fat_g": 0
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 0,
+            "kcal": 0,
+            "protein_g": 0,
+            "carbs_g": 0,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 0,
+          "protein_g": 0,
+          "carbs_g": 0,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 0,
+          "high": 0
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null,
+        "quality": null
+      }
+    },
+    {
+      "name": "leftovers_not_food_invalid",
+      "output": {
+        "is_food": false,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "leftovers_previous": {
+        "is_food": true,
+        "title": "Vejce s chlebem",
+        "items": [
+          {
+            "name": "vejce",
+            "grams": 120,
+            "kcal": 180,
+            "protein_g": 15,
+            "carbs_g": 1,
+            "fat_g": 12
+          },
+          {
+            "name": "chleba s máslem",
+            "grams": 60,
+            "kcal": 200,
+            "protein_g": 5,
+            "carbs_g": 28,
+            "fat_g": 8
+          }
+        ],
+        "total": {
+          "kcal": 380,
+          "protein_g": 20,
+          "carbs_g": 29,
+          "fat_g": 20
+        },
+        "kcal_range": {
+          "low": 330,
+          "high": 450
+        },
+        "confidence": "medium",
+        "matched_favorite_id": null,
+        "assumptions": [
+          "10 g másla"
+        ],
+        "question": null
+      },
+      "expected": "invalid"
+    }
+  ]
+}

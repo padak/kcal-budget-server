@@ -1,0 +1,1716 @@
+{
+  "comment": "Request (wire JSON, as the app sends it to /v1/estimate) -> the user-message content blocks sent to the model, in order. Images are base64 JPEG; the vectors use short placeholders. \"invalid\": the proxy rejects the request (HTTP 400); the Swift port throws invalidRequest.",
+  "cases": [
+    {
+      "name": "new_text_only_cs",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "text": "Dvě vejce"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: new\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nUser's description of the meal:\nDvě vejce\n\nNo photo is attached; estimate from the description only.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "new_text_only_en",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "en",
+        "text": "Two eggs"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: new\n\nOutput language: English\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nUser's description of the meal:\nTwo eggs\n\nNo photo is attached; estimate from the description only.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "new_language_missing_is_czech",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "text": "Dvě vejce"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: new\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nUser's description of the meal:\nDvě vejce\n\nNo photo is attached; estimate from the description only.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "new_language_unknown_is_czech",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "de",
+        "text": "Dvě vejce"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: new\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nUser's description of the meal:\nDvě vejce\n\nNo photo is attached; estimate from the description only.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "new_text_trimmed",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "text": " \t Dvě vejce \n"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: new\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nUser's description of the meal:\nDvě vejce\n\nNo photo is attached; estimate from the description only.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "new_single_photo_legacy_field",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "image_base64": "IMG_A"
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_A"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: new\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "new_single_photo_list_field",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "images_base64": [
+          "IMG_A"
+        ]
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_A"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: new\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "new_single_photo_blank_text",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "images_base64": [
+          "IMG_A"
+        ],
+        "text": "   "
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_A"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: new\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "new_multi_photo_with_text",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "images_base64": [
+          "IMG_A",
+          "IMG_B",
+          "IMG_C"
+        ],
+        "text": "  s kečupem  "
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_A"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_B"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_C"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: new\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nThe 3 photos (and the description below, if any) are parts of ONE meal, eaten together. Give at least one item per photo and per food named in the description (more when a part has several components), do not count the same food twice, and give the whole meal one title.\n\nUser's description of the meal:\ns kečupem\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "new_legacy_photo_first_then_list",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "image_base64": "IMG_LEGACY",
+        "images_base64": [
+          "IMG_B"
+        ]
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_LEGACY"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_B"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: new\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nThe 2 photos (and the description below, if any) are parts of ONE meal, eaten together. Give at least one item per photo and per food named in the description (more when a part has several components), do not count the same food twice, and give the whole meal one title.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "new_favorites_and_recent_json",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [
+          {
+            "id": "fav-1",
+            "name": "Ovesná kaše \"Ráno\"",
+            "description": "50 g vloček, 200 ml mléka\nmed / ořechy \\ skořice",
+            "kcal": 412.5,
+            "protein_g": 15.25,
+            "carbs_g": 0.1,
+            "fat_g": 12,
+            "extra": "dropped"
+          },
+          {
+            "id": "fav-2",
+            "name": "Řízek 🍖",
+            "description": "ctrl\u0001char  sep",
+            "kcal": 1e+21,
+            "protein_g": 1e-7,
+            "carbs_g": 0.000001,
+            "fat_g": -5
+          }
+        ],
+        "recent": [
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Kafe s mlékem",
+            "kcal": 0.30000000000000004,
+            "protein_g": 123456789012.5,
+            "logged_at": "2026-12-02T07:30:00+01:00"
+          }
+        ],
+        "language": "cs",
+        "text": "Ovesná kaše"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: new\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[{\"id\":\"fav-1\",\"name\":\"Ovesná kaše \\\"Ráno\\\"\",\"description\":\"50 g vloček, 200 ml mléka\\nmed / ořechy \\\\ skořice\",\"kcal\":412.5,\"protein_g\":15.25,\"carbs_g\":0.1,\"fat_g\":12},{\"id\":\"fav-2\",\"name\":\"Řízek 🍖\",\"description\":\"ctrl\\u0001char  sep\",\"kcal\":1e+21,\"protein_g\":1e-7,\"carbs_g\":0.000001,\"fat_g\":-5}]\n\nUser's most recent entries (JSON):\n[{\"title\":\"Banán\",\"kcal\":105,\"protein_g\":1.3,\"logged_at\":\"2026-12-02T10:00:00+01:00\"},{\"title\":\"Kafe s mlékem\",\"kcal\":0.30000000000000004,\"protein_g\":123456789012.5,\"logged_at\":\"2026-12-02T07:30:00+01:00\"}]\n\nUser's description of the meal:\nOvesná kaše\n\nNo photo is attached; estimate from the description only.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_no_photo",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null,
+          "quality": {
+            "nova_group": 3,
+            "fiber_g": 2.5,
+            "free_sugar_g": 1,
+            "sat_fat_g": 7.5,
+            "salt_g": 1.2,
+            "veg_fruit_legume_g": 0,
+            "alcohol_g": 0
+          }
+        },
+        "correction": "bylo toho půlka"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":{\"nova_group\":3,\"fiber_g\":2.5,\"free_sugar_g\":1,\"sat_fat_g\":7.5,\"salt_g\":1.2,\"veg_fruit_legume_g\":0,\"alcohol_g\":0}}\n\nUser's correction or answer:\nbylo toho půlka\n\nNo photo is attached.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_one_photo",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "images_base64": [
+          "IMG_A"
+        ],
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "bez chleba"
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_A"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nUser's correction or answer:\nbez chleba\n\nThe original photo is attached.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_three_photos_gets_multi_photo_rule",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "images_base64": [
+          "IMG_A",
+          "IMG_B",
+          "IMG_C"
+        ],
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "olej tam nebyl"
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_A"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_B"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_C"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nUser's correction or answer:\nolej tam nebyl\n\nThe original 3 photos are attached.\n\nThe 3 photos (and the description below, if any) are parts of ONE meal, eaten together. Give at least one item per photo and per food named in the description (more when a part has several components), do not count the same food twice, and give the whole meal one title.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_with_text_and_english",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "en",
+        "text": "Eggs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "half of it"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: English\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nUser's correction or answer:\nhalf of it\n\nNo photo is attached.\n\nUser's description of the meal:\nEggs\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_previous_missing_nullables_become_null",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "correction": "200 g, ne 300",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "assumptions": [
+            "10 g másla"
+          ]
+        }
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":null,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nUser's correction or answer:\n200 g, ne 300\n\nNo photo is attached.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_previous_malformed_quality_becomes_null",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "correction": "x",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null,
+          "quality": {
+            "nova_group": 3,
+            "fiber_g": -1,
+            "free_sugar_g": 1,
+            "sat_fat_g": 7.5,
+            "salt_g": 1.2,
+            "veg_fruit_legume_g": 0,
+            "alcohol_g": 0
+          }
+        }
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nUser's correction or answer:\nx\n\nNo photo is attached.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_previous_quality_string_becomes_null",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "correction": "x",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null,
+          "quality": "bad"
+        }
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nUser's correction or answer:\nx\n\nNo photo is attached.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_previous_partial_quality_fills_nulls",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "correction": "x",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null,
+          "quality": {
+            "fiber_g": 3
+          }
+        }
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":{\"nova_group\":null,\"fiber_g\":3,\"free_sugar_g\":null,\"sat_fat_g\":null,\"salt_g\":null,\"veg_fruit_legume_g\":null,\"alcohol_g\":null}}\n\nUser's correction or answer:\nx\n\nNo photo is attached.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_previous_inconsistent_sat_fat_drops_quality",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "correction": "x",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null,
+          "quality": {
+            "nova_group": 3,
+            "fiber_g": 2.5,
+            "free_sugar_g": 1,
+            "sat_fat_g": 25,
+            "salt_g": 1.2,
+            "veg_fruit_legume_g": 0,
+            "alcohol_g": 0
+          }
+        }
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nUser's correction or answer:\nx\n\nNo photo is attached.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_previous_alcohol_over_cap_drops_alcohol_only",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "correction": "x",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null,
+          "quality": {
+            "nova_group": 3,
+            "fiber_g": 2.5,
+            "free_sugar_g": 1,
+            "sat_fat_g": 7.5,
+            "salt_g": 1.2,
+            "veg_fruit_legume_g": 0,
+            "alcohol_g": 500
+          }
+        }
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":{\"nova_group\":3,\"fiber_g\":2.5,\"free_sugar_g\":1,\"sat_fat_g\":7.5,\"salt_g\":1.2,\"veg_fruit_legume_g\":0,\"alcohol_g\":null}}\n\nUser's correction or answer:\nx\n\nNo photo is attached.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "leftovers_one_served_two_leftover_photos",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "images_base64": [
+          "IMG_A"
+        ],
+        "leftover_images_base64": [
+          "LEFT_1",
+          "LEFT_2"
+        ],
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null,
+          "quality": {
+            "nova_group": 3,
+            "fiber_g": 2.5,
+            "free_sugar_g": 1,
+            "sat_fat_g": 7.5,
+            "salt_g": 1.2,
+            "veg_fruit_legume_g": 0,
+            "alcohol_g": 0
+          }
+        },
+        "correction": "Na fotce jsou zbytky."
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Photo 1: the meal as served (described by the previous estimate)."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_A"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Photos 2-3: what was LEFT UNEATEN after the meal."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "LEFT_1"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "LEFT_2"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":{\"nova_group\":3,\"fiber_g\":2.5,\"free_sugar_g\":1,\"sat_fat_g\":7.5,\"salt_g\":1.2,\"veg_fruit_legume_g\":0,\"alcohol_g\":0}}\n\nLeftovers correction. The previous estimate (previous_estimate) describes the WHOLE meal as served. The leftover photos show what stayed UNEATEN after the meal. Estimate what was eaten of the whole served amount = served minus the visible leftovers, item by item: keep the item names of the previous estimate, lower each item's grams, kcal and macros by what is left of it, and explain the subtraction in \"assumptions\". The leftover photos are NOT more food and NOT parts of the meal to add. An empty plate in the leftover photo means everything was eaten (return the previous estimate). If nothing was eaten, return the items with zero amounts and a zero total, still with is_food true. Return quality facts for what was eaten.\n\nUser's note:\nNa fotce jsou zbytky.\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "leftovers_without_served_photo",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "leftover_images_base64": [
+          "LEFT_1"
+        ],
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "zbytky"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "No photo of the meal as served; the previous estimate describes it."
+        },
+        {
+          "type": "text",
+          "text": "Photo 1: what was LEFT UNEATEN after the meal."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "LEFT_1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nLeftovers correction. The previous estimate (previous_estimate) describes the WHOLE meal as served. The leftover photos show what stayed UNEATEN after the meal. Estimate what was eaten of the whole served amount = served minus the visible leftovers, item by item: keep the item names of the previous estimate, lower each item's grams, kcal and macros by what is left of it, and explain the subtraction in \"assumptions\". The leftover photos are NOT more food and NOT parts of the meal to add. An empty plate in the leftover photo means everything was eaten (return the previous estimate). If nothing was eaten, return the items with zero amounts and a zero total, still with is_food true. Return quality facts for what was eaten.\n\nUser's note:\nzbytky\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "leftovers_two_served_photos_no_multi_photo_rule",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "image_base64": "IMG_LEGACY",
+        "images_base64": [
+          "IMG_B"
+        ],
+        "leftover_images_base64": [
+          "LEFT_1"
+        ],
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Pivo",
+          "items": [
+            {
+              "name": "pivo",
+              "grams": 500,
+              "kcal": 215,
+              "protein_g": 2.5,
+              "carbs_g": 18,
+              "fat_g": 0
+            }
+          ],
+          "total": {
+            "kcal": 215,
+            "protein_g": 2.5,
+            "carbs_g": 18,
+            "fat_g": 0
+          },
+          "kcal_range": {
+            "low": 190,
+            "high": 240
+          },
+          "confidence": "high",
+          "matched_favorite_id": null,
+          "assumptions": [],
+          "question": null
+        },
+        "correction": "zbytky",
+        "text": "pivo"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Photos 1-2: the meal as served (described by the previous estimate)."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_LEGACY"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_B"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Photo 3: what was LEFT UNEATEN after the meal."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "LEFT_1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Pivo\",\"items\":[{\"name\":\"pivo\",\"grams\":500,\"kcal\":215,\"protein_g\":2.5,\"carbs_g\":18,\"fat_g\":0}],\"total\":{\"kcal\":215,\"protein_g\":2.5,\"carbs_g\":18,\"fat_g\":0},\"kcal_range\":{\"low\":190,\"high\":240},\"confidence\":\"high\",\"matched_favorite_id\":null,\"assumptions\":[],\"question\":null,\"quality\":null}\n\nLeftovers correction. The previous estimate (previous_estimate) describes the WHOLE meal as served. The leftover photos show what stayed UNEATEN after the meal. Estimate what was eaten of the whole served amount = served minus the visible leftovers, item by item: keep the item names of the previous estimate, lower each item's grams, kcal and macros by what is left of it, and explain the subtraction in \"assumptions\". The leftover photos are NOT more food and NOT parts of the meal to add. An empty plate in the leftover photo means everything was eaten (return the previous estimate). If nothing was eaten, return the items with zero amounts and a zero total, still with is_food true. Return quality facts for what was eaten.\n\nUser's note:\nzbytky\n\nUser's description of the meal:\npivo\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "invalid_new_without_photo_or_text",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "text": " \n "
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_five_images",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "images_base64": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ]
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_legacy_plus_four_images",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "image_base64": "A",
+        "images_base64": [
+          "B",
+          "C",
+          "D",
+          "E"
+        ]
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_empty_image_string",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "images_base64": [
+          ""
+        ]
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_empty_legacy_image",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "image_base64": "",
+        "text": "x"
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_empty_logged_at",
+      "request": {
+        "mode": "new",
+        "logged_at": "",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "text": "x"
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_21_recent_entries",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          },
+          {
+            "title": "Banán",
+            "kcal": 105,
+            "protein_g": 1.3,
+            "logged_at": "2026-12-02T10:00:00+01:00"
+          }
+        ],
+        "language": "cs",
+        "text": "x"
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_correction_without_previous",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "correction": "x"
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_correction_blank",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": " \t "
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_empty_correction_in_new_mode",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "text": "x",
+        "correction": ""
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_previous_with_negative_kcal_in_new_mode",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "text": "x",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": -1,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        }
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_leftovers_in_new_mode",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "text": "x",
+        "leftover_images_base64": [
+          "L"
+        ]
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_leftovers_empty_list",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "x",
+        "leftover_images_base64": []
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_three_leftover_photos",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "x",
+        "leftover_images_base64": [
+          "L1",
+          "L2",
+          "L3"
+        ]
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_empty_leftover_photo",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "x",
+        "leftover_images_base64": [
+          ""
+        ]
+      },
+      "expected_blocks": "invalid"
+    }
+  ]
+}

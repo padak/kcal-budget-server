@@ -1,0 +1,10 @@
+.DS_Store
+node_modules/
+.wrangler/
+# Secrets never go into the repository.
+.env*
+.dev.vars*
+*.pem
+# Setup links and tokens live in ~/.kcal-budget-server/, never in the repository.
+*-setup.txt
+*-setup.png
