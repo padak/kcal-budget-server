@@ -1,4 +1,4 @@
-import { isLeftoversRequest, leftoverImages, requestImages, type EstimateRequest } from "./schema";
+import { correctionImages, isLeftoversRequest, leftoverImages, requestImages, type EstimateRequest } from "./schema";
 
 // The prompt and every per-request text live in ai-contract/, shared with the iOS app
 // (direct provider mode). system-prompt.txt is a Text module (wrangler's default rule
@@ -30,6 +30,10 @@ const range = (from: number, count: number) =>
 export function buildUserContent(req: EstimateRequest): Block[] {
   const images = requestImages(req);
   const leftovers = isLeftoversRequest(req) ? leftoverImages(req) : [];
+  // Photos the user added to a sentence correction (never together with leftovers).
+  const added = leftovers.length === 0 ? correctionImages(req) : [];
+  // Photo groups that get their own labels: served/original first, then the added ones.
+  const extra = leftovers.length > 0 ? leftovers : added;
   const parts: string[] = [];
   parts.push(fill("mode", { mode: req.mode }));
   // Per request, not in the system prompt, so the cached prompt stays identical.
@@ -44,15 +48,19 @@ export function buildUserContent(req: EstimateRequest): Block[] {
   } else if (req.mode === "correction") {
     parts.push(fill("previous_estimate", { json: JSON.stringify(req.previous_estimate) }));
     parts.push(fill("correction", { correction: `${req.correction}` }));
-    parts.push(
-      images.length > 1
-        ? fill("correction_photos_many", { count: images.length })
-        : images.length === 1
-          ? fill("correction_photo_one")
-          : fill("correction_photo_none"),
-    );
+    // With correction photos the labelled photo groups say what is attached (and that the
+    // meal as served may have no photo); "No photo is attached." would contradict them.
+    if (added.length === 0) {
+      parts.push(
+        images.length > 1
+          ? fill("correction_photos_many", { count: images.length })
+          : images.length === 1
+            ? fill("correction_photo_one")
+            : fill("correction_photo_none"),
+      );
+    }
   }
-  if (images.length > 1 && leftovers.length === 0) {
+  if (images.length > 1 && extra.length === 0) {
     // Per request, not in the system prompt, so the cached prompt stays identical.
     parts.push(fill("multi_photo", { count: images.length }));
   }
@@ -62,8 +70,9 @@ export function buildUserContent(req: EstimateRequest): Block[] {
 
   const blocks: Block[] = [];
   const image = (data: string): Block => ({ type: "image", source: { type: "base64", media_type: "image/jpeg", data } });
-  if (leftovers.length > 0) {
-    // Labelled groups, so the model knows which photos show the served meal and which the leftovers.
+  if (extra.length > 0) {
+    // Labelled groups, so the model knows which photos show the served meal and which
+    // the leftovers or the photos added with the correction.
     blocks.push({
       type: "text",
       text: images.length > 0
@@ -71,8 +80,9 @@ export function buildUserContent(req: EstimateRequest): Block[] {
         : fill("served_none"),
     });
     images.forEach((d) => blocks.push(image(d)));
-    blocks.push({ type: "text", text: fill("leftovers_label", { photos: range(images.length + 1, leftovers.length) }) });
-    leftovers.forEach((d) => blocks.push(image(d)));
+    const label = leftovers.length > 0 ? "leftovers_label" : "correction_label";
+    blocks.push({ type: "text", text: fill(label, { photos: range(images.length + 1, extra.length) }) });
+    extra.forEach((d) => blocks.push(image(d)));
   } else {
     images.forEach((d) => blocks.push(image(d)));
   }

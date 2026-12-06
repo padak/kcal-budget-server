@@ -21,5 +21,6 @@
   "photo_range": "Photos {from}-{to}",
   "served_label": "{photos}: the meal as served (described by the previous estimate).",
   "served_none": "No photo of the meal as served; the previous estimate describes it.",
-  "leftovers_label": "{photos}: what was LEFT UNEATEN after the meal."
+  "leftovers_label": "{photos}: what was LEFT UNEATEN after the meal.",
+  "correction_label": "{photos}: added by the user with this correction (for example a nutrition label or a closer look at a part of the meal). Use them together with the correction text; they are not additional food unless the correction says so."
 }

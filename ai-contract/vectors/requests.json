@@ -1711,6 +1711,676 @@
         ]
       },
       "expected_blocks": "invalid"
+    },
+    {
+      "name": "correction_photos_one_original_one_added",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "je to hummus, dal jsem polévkovou lžíci",
+        "images_base64": [
+          "IMG_A"
+        ],
+        "correction_images_base64": [
+          "IMG_LABEL"
+        ]
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Photo 1: the meal as served (described by the previous estimate)."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_A"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Photo 2: added by the user with this correction (for example a nutrition label or a closer look at a part of the meal). Use them together with the correction text; they are not additional food unless the correction says so."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_LABEL"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nUser's correction or answer:\nje to hummus, dal jsem polévkovou lžíci\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_photos_without_original_photo",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "je to hummus, dal jsem polévkovou lžíci",
+        "correction_images_base64": [
+          "IMG_LABEL",
+          "IMG_CLOSE"
+        ]
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "No photo of the meal as served; the previous estimate describes it."
+        },
+        {
+          "type": "text",
+          "text": "Photos 1-2: added by the user with this correction (for example a nutrition label or a closer look at a part of the meal). Use them together with the correction text; they are not additional food unless the correction says so."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_LABEL"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_CLOSE"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nUser's correction or answer:\nje to hummus, dal jsem polévkovou lžíci\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_photos_two_originals_no_multi_photo_rule",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "je to hummus, dal jsem polévkovou lžíci",
+        "images_base64": [
+          "IMG_A",
+          "IMG_B"
+        ],
+        "correction_images_base64": [
+          "IMG_LABEL"
+        ],
+        "text": "hummus s pečivem"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Photos 1-2: the meal as served (described by the previous estimate)."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_A"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_B"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Photo 3: added by the user with this correction (for example a nutrition label or a closer look at a part of the meal). Use them together with the correction text; they are not additional food unless the correction says so."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_LABEL"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: Czech\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nUser's correction or answer:\nje to hummus, dal jsem polévkovou lžíci\n\nUser's description of the meal:\nhummus s pečivem\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "correction_photos_legacy_original_three_more_and_two_added",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "en",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "je to hummus, dal jsem polévkovou lžíci",
+        "image_base64": "IMG_0",
+        "images_base64": [
+          "IMG_A",
+          "IMG_B",
+          "IMG_C"
+        ],
+        "correction_images_base64": [
+          "IMG_LABEL",
+          "IMG_CLOSE"
+        ]
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Photos 1-4: the meal as served (described by the previous estimate)."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_0"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_A"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_B"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_C"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Photos 5-6: added by the user with this correction (for example a nutrition label or a closer look at a part of the meal). Use them together with the correction text; they are not additional food unless the correction says so."
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_LABEL"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "IMG_CLOSE"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Mode: correction\n\nOutput language: English\n\nLogged at (local time with offset): 2026-12-03T08:00:00+01:00\n\nUser favorites (JSON):\n[]\n\nUser's most recent entries (JSON):\n[]\n\nPrevious estimate (JSON):\n{\"is_food\":true,\"title\":\"Vejce s chlebem\",\"items\":[{\"name\":\"vejce\",\"grams\":120,\"kcal\":180,\"protein_g\":15,\"carbs_g\":1,\"fat_g\":12},{\"name\":\"chleba s máslem\",\"grams\":60,\"kcal\":200,\"protein_g\":5,\"carbs_g\":28,\"fat_g\":8}],\"total\":{\"kcal\":380,\"protein_g\":20,\"carbs_g\":29,\"fat_g\":20},\"kcal_range\":{\"low\":330,\"high\":450},\"confidence\":\"medium\",\"matched_favorite_id\":null,\"assumptions\":[\"10 g másla\"],\"question\":null,\"quality\":null}\n\nUser's correction or answer:\nje to hummus, dal jsem polévkovou lžíci\n\nReturn the estimate JSON now."
+        }
+      ]
+    },
+    {
+      "name": "invalid_correction_photos_in_new_mode",
+      "request": {
+        "mode": "new",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "correction_images_base64": [
+          "IMG_LABEL"
+        ],
+        "text": "hummus"
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_correction_photos_with_leftover_photos",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "je to hummus, dal jsem polévkovou lžíci",
+        "images_base64": [
+          "IMG_A"
+        ],
+        "correction_images_base64": [
+          "IMG_LABEL"
+        ],
+        "leftover_images_base64": [
+          "IMG_L"
+        ]
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_three_correction_photos",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "je to hummus, dal jsem polévkovou lžíci",
+        "correction_images_base64": [
+          "IMG_1",
+          "IMG_2",
+          "IMG_3"
+        ]
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_empty_correction_photo_list",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "je to hummus, dal jsem polévkovou lžíci",
+        "correction_images_base64": []
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_empty_correction_photo",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "je to hummus, dal jsem polévkovou lžíci",
+        "correction_images_base64": [
+          ""
+        ]
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "invalid_correction_photos_blank_sentence",
+      "request": {
+        "mode": "correction",
+        "logged_at": "2026-12-03T08:00:00+01:00",
+        "favorites": [],
+        "recent": [],
+        "language": "cs",
+        "previous_estimate": {
+          "is_food": true,
+          "title": "Vejce s chlebem",
+          "items": [
+            {
+              "name": "vejce",
+              "grams": 120,
+              "kcal": 180,
+              "protein_g": 15,
+              "carbs_g": 1,
+              "fat_g": 12
+            },
+            {
+              "name": "chleba s máslem",
+              "grams": 60,
+              "kcal": 200,
+              "protein_g": 5,
+              "carbs_g": 28,
+              "fat_g": 8
+            }
+          ],
+          "total": {
+            "kcal": 380,
+            "protein_g": 20,
+            "carbs_g": 29,
+            "fat_g": 20
+          },
+          "kcal_range": {
+            "low": 330,
+            "high": 450
+          },
+          "confidence": "medium",
+          "matched_favorite_id": null,
+          "assumptions": [
+            "10 g másla"
+          ],
+          "question": null
+        },
+        "correction": "  ",
+        "correction_images_base64": [
+          "IMG_LABEL"
+        ]
+      },
+      "expected_blocks": "invalid"
     }
   ]
 }

@@ -12,6 +12,7 @@ import {
   PreviousEstimateSchema,
   type Estimate,
 } from "../src/schema";
+import { CORRECTION_PHOTOS_CLAUSE } from "./helpers";
 
 const contract = new URL("../../ai-contract/", import.meta.url);
 const read = (path: string) => readFileSync(new URL(path, contract));
@@ -24,9 +25,9 @@ const vectors = (file: string) => JSON.parse(read(`vectors/${file}`).toString("u
  * bump ai-contract/VERSION when the semantics change, then update both pins.
  */
 const PINNED: Record<string, string> = {
-  VERSION: "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865",
-  "system-prompt.txt": "57d64c0250a095fdc51614d95435cc283f35ab0ecb5cee9e4bf30f2d3919f5ab",
-  "texts.json": "a0d9c0844662eebfbf2f11a8bfd8ff2b3d7182bae8fd93a211d9b90b3fa61768",
+  VERSION: "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3",
+  "system-prompt.txt": "8a86ed0fc062c46cebea177d4014583684cbfcf880f372ca396f13e58c043b1c",
+  "texts.json": "1655e69bffc4f7f8e1483ce166340dcc8d053bb4399f13d22f2a4608a05eb88b",
   "estimate.schema.json": "56f25edb3afc578ced3ba5b20272c692b6370f699d96c8a4cae7c4e802eb258d",
 };
 
@@ -50,9 +51,11 @@ describe("ai-contract: the proxy's copy is current", () => {
 });
 
 describe("ai-contract: byte-identical to the prompt deployed before the contract existed", () => {
-  it("system prompt", () => {
-    expect(Buffer.byteLength(SYSTEM_PROMPT)).toBe(6291);
-    expect(sha256(SYSTEM_PROMPT)).toBe("db9e135d22961164909e8e0c772c1481bf2243e5197e6c7efe0ef09ce06625c1");
+  it("system prompt, apart from the correction photos clause (contract 2)", () => {
+    expect(SYSTEM_PROMPT.split(CORRECTION_PHOTOS_CLAUSE)).toHaveLength(2);
+    const before = SYSTEM_PROMPT.replace(CORRECTION_PHOTOS_CLAUSE, "");
+    expect(Buffer.byteLength(before)).toBe(6291);
+    expect(sha256(before)).toBe("db9e135d22961164909e8e0c772c1481bf2243e5197e6c7efe0ef09ce06625c1");
   });
 
   it("JSON schema, serialized as the SDK sends it", () => {

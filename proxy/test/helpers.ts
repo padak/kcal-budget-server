@@ -34,3 +34,7 @@ export const post = (body: unknown, token: string | null = "secret-token", raw?:
     headers: { ...(token ? { authorization: `Bearer ${token}` } : {}), "content-type": "application/json" },
     body: raw ?? JSON.stringify(body),
   });
+
+/** Contract 2: the one clause added to the system prompt for photos attached to a sentence correction. */
+export const CORRECTION_PHOTOS_CLAUSE =
+  " Photos added with a correction are evidence for it: read nutrition label values as printed (no margin) and apply the amount stated in the correction.";

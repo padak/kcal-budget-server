@@ -5,7 +5,7 @@ import ESTIMATE_SCHEMA_FILE from "../../ai-contract/estimate.schema.json";
  * Version of the shared AI contract (ai-contract/VERSION) this code implements.
  * test/contract.test.ts fails when the file moves on without this code.
  */
-export const CONTRACT_VERSION = 1;
+export const CONTRACT_VERSION = 2;
 
 // ---- Estimate (spec 5.2, mirrors Shared/Estimate.swift) ----
 
@@ -111,7 +111,9 @@ export const PreviousEstimateSchema = EstimateSchema.extend({
 export const MAX_IMAGES = 4;
 /** Photos of what was left uneaten, sent with a leftovers correction. */
 export const MAX_LEFTOVER_IMAGES = 2;
-/** Originals (both legacy fields) plus leftovers. The app keeps the body under the 8 MB limit. */
+/** Photos the user adds to a sentence correction (a nutrition label, a closer look). Contract 2. */
+export const MAX_CORRECTION_IMAGES = 2;
+/** Originals (both legacy fields) plus leftover or correction photos. The app keeps the body under the 8 MB limit. */
 export const MAX_TOTAL_IMAGES = 6;
 
 const Favorite = z.object({
@@ -148,6 +150,10 @@ export const EstimateRequestSchema = z
     // eaten of the whole served meal; the app applies the user's share itself (the
     // proxy never receives it). Correction mode only.
     leftover_images_base64: z.array(z.string().min(1)).min(1).max(MAX_LEFTOVER_IMAGES).optional(),
+    // Sentence correction with photos (contract 2): evidence for the correction such as a
+    // nutrition label. Correction mode only, never together with leftover photos. A server
+    // that answers it says so in the response envelope (correction_images_used).
+    correction_images_base64: z.array(z.string().min(1)).min(1).max(MAX_CORRECTION_IMAGES).optional(),
     // Output language. Optional so older app builds keep working; a missing or
     // unknown value falls back to Czech instead of rejecting the request.
     language: z.enum(["cs", "en"]).catch("cs"),
@@ -172,6 +178,17 @@ export const EstimateRequestSchema = z
         ctx.addIssue({ code: "custom", message: `at most ${MAX_TOTAL_IMAGES} images with leftovers` });
       }
     }
+    if (r.correction_images_base64) {
+      if (r.mode !== "correction") {
+        ctx.addIssue({ code: "custom", message: "correction_images_base64 needs mode correction" });
+      }
+      if (r.leftover_images_base64) {
+        ctx.addIssue({ code: "custom", message: "correction_images_base64 and leftover_images_base64 are exclusive" });
+      }
+      if (imageCount + r.correction_images_base64.length > MAX_TOTAL_IMAGES) {
+        ctx.addIssue({ code: "custom", message: `at most ${MAX_TOTAL_IMAGES} images with correction photos` });
+      }
+    }
   });
 export type EstimateRequest = z.infer<typeof EstimateRequestSchema>;
 
@@ -183,6 +200,11 @@ export function requestImages(r: EstimateRequest): string[] {
 /** Photos of what was left uneaten (leftovers correction), empty otherwise. */
 export function leftoverImages(r: EstimateRequest): string[] {
   return r.leftover_images_base64 ?? [];
+}
+
+/** Photos added to a sentence correction, empty otherwise. */
+export function correctionImages(r: EstimateRequest): string[] {
+  return r.mode === "correction" ? (r.correction_images_base64 ?? []) : [];
 }
 
 export function isLeftoversRequest(r: EstimateRequest): boolean {

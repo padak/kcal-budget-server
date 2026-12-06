@@ -1,6 +1,6 @@
 import { AnthropicEstimator, InvalidModelOutputError, UpstreamRejectedError, UpstreamTimeoutError, type Effort, type Estimator } from "./estimator";
 import { readPrices, UsageMeter, usageReport } from "./cost";
-import { CONTRACT_VERSION, EstimateRequestSchema, leftoverImages, requestImages } from "./schema";
+import { CONTRACT_VERSION, correctionImages, EstimateRequestSchema, leftoverImages, requestImages } from "./schema";
 
 export interface Env {
   ANTHROPIC_API_KEY?: string;
@@ -102,6 +102,10 @@ export async function handle(
     const estimate = await makeEstimator(env as Required<Env>).estimate(req, meter);
     outcome = estimate.is_food ? "ok" : "not_food";
     payload = { ...estimate };
+    // Envelope, not model output: tells the app this server read the correction photos.
+    // An older server strips the unknown request field and never sends this.
+    const used = correctionImages(req).length;
+    if (used > 0) payload.correction_images_used = used;
   } catch (e) {
     [status, outcome] =
       e instanceof InvalidModelOutputError ? [422, "invalid_model_output"]
@@ -130,6 +134,7 @@ export async function handle(
     status,
     image_count: requestImages(req).length,
     leftover_image_count: leftoverImages(req).length,
+    correction_image_count: correctionImages(req).length,
   }));
   return json(payload, status);
 }
