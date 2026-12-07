@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "is_relevant",
+    "options",
+    "picks",
+    "summary"
+  ],
+  "properties": {
+    "is_relevant": {
+      "type": "boolean"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "kcal",
+          "kcal_low",
+          "kcal_high",
+          "protein_g",
+          "carbs_g",
+          "fat_g",
+          "basis"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kcal": {
+            "type": "number"
+          },
+          "kcal_low": {
+            "type": "number"
+          },
+          "kcal_high": {
+            "type": "number"
+          },
+          "protein_g": {
+            "type": "number"
+          },
+          "carbs_g": {
+            "type": "number"
+          },
+          "fat_g": {
+            "type": "number"
+          },
+          "basis": {
+            "type": "string",
+            "enum": [
+              "menu_printed",
+              "estimate"
+            ]
+          }
+        }
+      }
+    },
+    "picks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "option_id",
+          "comment"
+        ],
+        "properties": {
+          "option_id": {
+            "type": "integer"
+          },
+          "comment": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "string"
+    }
+  }
+}

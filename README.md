@@ -1,10 +1,10 @@
-# Kcal Budget server
+# Saucer server
 
 [English](#english) · [Česky](#česky)
 
 ## English
 
-Your own server for the Kcal Budget iPhone app. It is a small Cloudflare Worker that sends a meal
+Your own server for the Saucer iPhone app. It is a small Cloudflare Worker that sends a meal
 photo or description to Claude (Anthropic) and returns the calorie and protein estimate. You run it
 for yourself and your family; every phone you invite uses it.
 
@@ -56,7 +56,7 @@ only with your family.
 
 ## Česky
 
-Vlastní server pro iPhone appku Kcal Budget. Je to malý Cloudflare Worker, který pošle fotku nebo
+Vlastní server pro iPhone appku Saucer. Je to malý Cloudflare Worker, který pošle fotku nebo
 popis jídla Claudovi (Anthropic) a vrátí odhad kalorií a bílkovin. Provozuješ ho pro sebe a rodinu;
 používá ho každý telefon, který pozveš.
 
@@ -108,5 +108,5 @@ jen s rodinou.
 
 ---
 
-This repository is generated from the Kcal Budget app repository; changes go there.
+This repository is generated from the Saucer app repository; changes go there.
 `ai-contract/` holds the prompt and the response schema shared with the app.

@@ -802,6 +802,83 @@
       }
     },
     {
+      "name": "tea_only_is_food_zero_kcal",
+      "output": {
+        "is_food": true,
+        "title": "Zelený čaj",
+        "items": [
+          {
+            "name": "zelený čaj",
+            "grams": 300,
+            "kcal": 0,
+            "protein_g": 0,
+            "carbs_g": 0,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 0,
+          "protein_g": 0,
+          "carbs_g": 0,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 0,
+          "high": 0
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 1,
+          "fiber_g": 0,
+          "free_sugar_g": 0,
+          "sat_fat_g": 0,
+          "salt_g": 0,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      },
+      "expected": {
+        "is_food": true,
+        "title": "Zelený čaj",
+        "items": [
+          {
+            "name": "zelený čaj",
+            "grams": 300,
+            "kcal": 0,
+            "protein_g": 0,
+            "carbs_g": 0,
+            "fat_g": 0
+          }
+        ],
+        "total": {
+          "kcal": 0,
+          "protein_g": 0,
+          "carbs_g": 0,
+          "fat_g": 0
+        },
+        "kcal_range": {
+          "low": 0,
+          "high": 0
+        },
+        "confidence": "high",
+        "matched_favorite_id": null,
+        "assumptions": [],
+        "question": null,
+        "quality": {
+          "nova_group": 1,
+          "fiber_g": 0,
+          "free_sugar_g": 0,
+          "sat_fat_g": 0,
+          "salt_g": 0,
+          "veg_fruit_legume_g": 0,
+          "alcohol_g": 0
+        }
+      }
+    },
+    {
       "name": "empty_items_keep_stated_totals",
       "output": {
         "is_food": true,

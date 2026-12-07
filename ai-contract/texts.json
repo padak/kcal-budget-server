@@ -22,5 +22,12 @@
   "served_label": "{photos}: the meal as served (described by the previous estimate).",
   "served_none": "No photo of the meal as served; the previous estimate describes it.",
   "leftovers_label": "{photos}: what was LEFT UNEATEN after the meal.",
-  "correction_label": "{photos}: added by the user with this correction (for example a nutrition label or a closer look at a part of the meal). Use them together with the correction text; they are not additional food unless the correction says so."
+  "correction_label": "{photos}: added by the user with this correction (for example a nutrition label or a closer look at a part of the meal). Use them together with the correction text; they are not additional food unless the correction says so.",
+  "advice_budget": "Today: budget {budget} kcal, eaten {eaten} kcal, remaining {remaining} kcal (negative means over budget).",
+  "advice_protein": "Protein goal {goal} g, remaining {remaining} g.",
+  "advice_no_protein": "No protein goal: rank by kcal and the user's wish.",
+  "advice_week": "Last 7 days: average {average} kcal a day against an average budget of {budget} kcal.",
+  "advice_wish": "What the user wrote:\n{text}",
+  "advice_no_photo": "No photo is attached; advise from the text only (typical options of the place described).",
+  "advice_final": "Return the advice JSON now."
 }

@@ -1,11 +1,12 @@
 import { z } from "zod";
+import ADVICE_SCHEMA_FILE from "../../ai-contract/advice.schema.json";
 import ESTIMATE_SCHEMA_FILE from "../../ai-contract/estimate.schema.json";
 
 /**
  * Version of the shared AI contract (ai-contract/VERSION) this code implements.
  * test/contract.test.ts fails when the file moves on without this code.
  */
-export const CONTRACT_VERSION = 2;
+export const CONTRACT_VERSION = 3;
 
 // ---- Estimate (spec 5.2, mirrors Shared/Estimate.swift) ----
 
@@ -277,4 +278,100 @@ export function acceptModelOutput(text: string, leftoversOf?: Estimate): Estimat
   const estimate = normalizeEstimate(parsed.data);
   if (leftoversOf && !leftoversResultPlausible(estimate, leftoversOf)) return null;
   return { ...estimate, quality: sanitizeQuality((json as { quality?: unknown }).quality, estimate) };
+}
+
+// ---- Advice (contract 3): "what should I eat" from a menu, fridge or shelf ----
+// Mirrors Shared/Advice.swift and the advice part of App/iOS/Services/AI/AIContract.swift.
+
+/** Options per answer (a long menu); keeps the answer inside the token and time budget. */
+export const MAX_ADVICE_OPTIONS = 30;
+/** Recommended options per answer. */
+export const MAX_ADVICE_PICKS = 3;
+
+const wholeKcal = z.number().int();
+
+export const AdviseRequestSchema = z
+  .object({
+    images_base64: z.array(z.string().min(1)).max(MAX_IMAGES).optional(),
+    text: z.string().optional(),
+    logged_at: z.string().min(1),
+    language: z.enum(["cs", "en"]).catch("cs"),
+    favorites: z.array(Favorite).max(200),
+    budget_kcal: wholeKcal.nonnegative(),
+    eaten_kcal: wholeKcal.nonnegative(),
+    // Negative when the day is over budget.
+    remaining_kcal: wholeKcal,
+    // Absent (Swift drops nil) or null without a protein goal.
+    protein_goal_g: wholeKcal.positive().nullish().transform((v) => v ?? null),
+    remaining_protein_g: wholeKcal.nonnegative().nullish().transform((v) => v ?? null),
+    week_avg_kcal: wholeKcal.nonnegative().nullish().transform((v) => v ?? null),
+    week_avg_budget_kcal: wholeKcal.nonnegative().nullish().transform((v) => v ?? null),
+  })
+  .superRefine((r, ctx) => {
+    if ((r.images_base64?.length ?? 0) === 0 && !r.text?.trim()) {
+      ctx.addIssue({ code: "custom", message: "advice needs images_base64 or text" });
+    }
+    if (r.protein_goal_g !== null && r.remaining_protein_g === null) {
+      ctx.addIssue({ code: "custom", message: "protein_goal_g needs remaining_protein_g" });
+    }
+  });
+export type AdviseRequest = z.infer<typeof AdviseRequestSchema>;
+
+const AdviceOptionSchema = z.object({
+  id: z.number().int(),
+  name: z.string().refine((s) => s.trim().length > 0),
+  kcal: num,
+  kcal_low: num,
+  kcal_high: num,
+  protein_g: num,
+  carbs_g: num,
+  fat_g: num,
+  basis: z.enum(["menu_printed", "estimate"]),
+});
+
+export const AdviceSchema = z.object({
+  is_relevant: z.boolean(),
+  // Longer lists are cut off in acceptAdviceOutput, not rejected: a big menu must not cost a retry.
+  options: z.array(AdviceOptionSchema),
+  picks: z.array(z.object({ option_id: z.number().int(), comment: z.string() })),
+  summary: z.string(),
+});
+export type Advice = z.infer<typeof AdviceSchema>;
+
+// ai-contract/advice.schema.json, constraint-free like the estimate schema; zod above is strict.
+export const ADVICE_JSON_SCHEMA: object = ADVICE_SCHEMA_FILE;
+
+/**
+ * The model's advice text -> the accepted advice, or null when the attempt is invalid
+ * (not JSON, schema violation, duplicate option ids). Options beyond 30 and picks beyond 3
+ * are cut off, ranges are widened to contain the estimate, picks that name a missing or
+ * already picked option are dropped, comments are trimmed, and an answer that is not
+ * relevant keeps nothing.
+ */
+export function acceptAdviceOutput(text: string): Advice | null {
+  let json: unknown;
+  try {
+    json = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  const parsed = AdviceSchema.safeParse(json);
+  if (!parsed.success) return null;
+  const a = { ...parsed.data, options: parsed.data.options.slice(0, MAX_ADVICE_OPTIONS), picks: parsed.data.picks.slice(0, MAX_ADVICE_PICKS) };
+  if (!a.is_relevant) return { is_relevant: false, options: [], picks: [], summary: "" };
+  const ids = new Set<number>();
+  for (const o of a.options) {
+    if (ids.has(o.id)) return null;
+    ids.add(o.id);
+  }
+  const options = a.options.map((o) => {
+    const low = Math.min(o.kcal_low, o.kcal_high, o.kcal);
+    const high = Math.max(o.kcal_low, o.kcal_high, o.kcal);
+    return { ...o, kcal_low: low, kcal_high: high };
+  });
+  const picked = new Set<number>();
+  const picks = a.picks
+    .filter((p) => ids.has(p.option_id) && !picked.has(p.option_id) && picked.add(p.option_id))
+    .map((p) => ({ option_id: p.option_id, comment: p.comment.trim() }));
+  return { is_relevant: true, options, picks, summary: a.summary.trim() };
 }

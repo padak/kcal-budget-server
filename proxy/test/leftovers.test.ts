@@ -3,7 +3,7 @@ import { AnthropicEstimator, InvalidModelOutputError } from "../src/estimator";
 import { handle } from "../src/index";
 import { buildUserContent } from "../src/prompt";
 import { EstimateRequestSchema, isLeftoversRequest, leftoverImages, leftoversResultPlausible } from "../src/schema";
-import { baseRequest, CORRECTION_PHOTOS_CLAUSE, env, goodEstimate, post } from "./helpers";
+import { baseRequest, CORRECTION_PHOTOS_CLAUSE, DRINKS_RULE_V1, DRINKS_RULE_V3, env, goodEstimate, post } from "./helpers";
 
 vi.spyOn(console, "error").mockImplementation(() => {});
 vi.spyOn(console, "log").mockImplementation(() => {});
@@ -168,7 +168,7 @@ describe("leftover photos: cached system prompt", () => {
   it("is otherwise byte-identical to the prompt before leftovers", async () => {
     const { SYSTEM_PROMPT } = await import("../src/prompt");
     const { createHash } = await import("node:crypto");
-    const before = SYSTEM_PROMPT.replace(clause, "").replace(CORRECTION_PHOTOS_CLAUSE, "");
+    const before = SYSTEM_PROMPT.replace(clause, "").replace(CORRECTION_PHOTOS_CLAUSE, "").replace(DRINKS_RULE_V3, DRINKS_RULE_V1);
     expect(before.length).toBe(6220);
     expect(createHash("sha256").update(before).digest("hex")).toBe("e7236ed8d1b0bae5c3131bd1afa64963f52c69a91c08a2abe650ea5d05e209d2");
   });

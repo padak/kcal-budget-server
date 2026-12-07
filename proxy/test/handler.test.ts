@@ -121,5 +121,52 @@ describe("error mapping", () => {
   });
 });
 
+describe("install id logging", () => {
+  const loggedLine = (spy: { mock: { calls: unknown[][] } }) => {
+    const line = spy.mock.calls.map((c) => String(c[0])).find((l: string) => l.includes('"event":"estimate"'));
+    return JSON.parse(line!);
+  };
+  const withId = (id: string | null) => {
+    const req = post(baseRequest);
+    if (id !== null) req.headers.set("x-install-id", id);
+    return req;
+  };
+  const run = async (id: string | null) => {
+    const spy = vi.spyOn(console, "log").mockImplementation(() => {});
+    spy.mockClear();
+    const res = await handle(withId(id), env, okFactory);
+    const logged = loggedLine(spy);
+    return { res, logged };
+  };
+
+  it("logs a valid install id and does not echo it", async () => {
+    const { res, logged } = await run("K7Q2-M9XA");
+    expect(res.status).toBe(200);
+    expect(logged.install_id).toBe("K7Q2-M9XA");
+    expect(JSON.stringify(await res.json())).not.toContain("K7Q2");
+  });
+
+  it("logs null when the header is missing", async () => {
+    const { res, logged } = await run(null);
+    expect(res.status).toBe(200);
+    expect(logged.install_id).toBeNull();
+  });
+
+  it("logs null for garbage or oversized values and still succeeds", async () => {
+    for (const bad of ["hello", "k7q2-m9xa", "K7Q2M9XA", "K7Q0-M9XA", "K7QO-M9XA", "K7Q1-M9XI", "K7Q2-M9XA-EXTRA", "K7Q2-M9XA\u00e9", "A".repeat(5000)]) {
+      const { res, logged } = await run(bad);
+      expect(res.status, bad).toBe(200);
+      expect(logged.install_id, bad).toBeNull();
+    }
+  });
+
+  it("is not logged on /health", async () => {
+    const spy = vi.spyOn(console, "log").mockImplementation(() => {});
+    spy.mockClear();
+    await handle(new Request("https://x.test/health", { headers: { "x-install-id": "K7Q2-M9XA" } }), {});
+    expect(spy).not.toHaveBeenCalled();
+  });
+});
+
 vi.spyOn(console, "error").mockImplementation(() => {});
 vi.spyOn(console, "log").mockImplementation(() => {});

@@ -12,7 +12,7 @@ Method, step by step:
 
 Special cases:
 - Favorite: if the meal clearly is one of the user's favorites, use that favorite's kcal and macros (scaled only when the user states a different amount) and set "matched_favorite_id" to its id; otherwise null.
-- Drinks: caloric drinks count (juice, soda, alcohol, milk, coffee with milk or sugar). Water, tea and black coffee are 0 kcal; if the input contains only such drinks, return is_food false.
+- Drinks: caloric drinks count (juice, soda, alcohol, milk, coffee with milk or sugar). Water, tea and black coffee are 0 kcal and still count as food: if the input contains only such drinks, return is_food true with each drink as an item (a few kcal when milk or sugar is mentioned) and confidence high.
 - Not food: return is_food false, empty items, zero totals and an empty title (the other fields must still be schema-valid).
 - Nutrition label: read the per-100 g or per-serving values (kcal, not kJ) and use them as printed, with no margin. If the eaten amount is unknown, estimate one typical serving and ask only about the eaten amount. Confidence is "high" when the amount is known.
 - Menu or receipt: estimate a standard portion of the dish it names.

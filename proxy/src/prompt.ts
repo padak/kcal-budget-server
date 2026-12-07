@@ -1,13 +1,16 @@
-import { correctionImages, isLeftoversRequest, leftoverImages, requestImages, type EstimateRequest } from "./schema";
+import { correctionImages, isLeftoversRequest, leftoverImages, requestImages, type AdviseRequest, type EstimateRequest } from "./schema";
 
 // The prompt and every per-request text live in ai-contract/, shared with the iOS app
 // (direct provider mode). system-prompt.txt is a Text module (wrangler's default rule
 // for *.txt; vitest.config.ts mirrors it); texts.json is a JSON import.
+import advicePromptFile from "../../ai-contract/advice-prompt.txt";
 import systemPromptFile from "../../ai-contract/system-prompt.txt";
 import TEXTS from "../../ai-contract/texts.json";
 
 // Long, stable instructions: sent as the cached system prompt. The file ends with a newline; the prompt does not.
 export const SYSTEM_PROMPT = systemPromptFile.replace(/\n$/, "");
+/** System prompt of an advice request (contract 3), cached the same way. */
+export const ADVICE_PROMPT = advicePromptFile.replace(/\n$/, "");
 
 type TextKey = Exclude<keyof typeof TEXTS, "comment" | "language_names">;
 
@@ -88,4 +91,29 @@ export function buildUserContent(req: EstimateRequest): Block[] {
   }
   blocks.push({ type: "text", text: parts.join("\n\n") });
   return blocks;
+}
+
+/** Advice request (contract 3): photos first (if any), then one text block with the day's budget and the user's wish. */
+export function buildAdviseContent(req: AdviseRequest): Block[] {
+  const images = req.images_base64 ?? [];
+  const parts: string[] = [];
+  parts.push(fill("output_language", { language: TEXTS.language_names[req.language === "en" ? "en" : "cs"] }));
+  parts.push(fill("logged_at", { logged_at: req.logged_at }));
+  parts.push(fill("advice_budget", { budget: req.budget_kcal, eaten: req.eaten_kcal, remaining: req.remaining_kcal }));
+  parts.push(
+    req.protein_goal_g !== null
+      ? fill("advice_protein", { goal: req.protein_goal_g, remaining: req.remaining_protein_g ?? 0 })
+      : fill("advice_no_protein"),
+  );
+  if (req.week_avg_kcal !== null && req.week_avg_budget_kcal !== null) {
+    parts.push(fill("advice_week", { average: req.week_avg_kcal, budget: req.week_avg_budget_kcal }));
+  }
+  parts.push(fill("favorites", { json: JSON.stringify(req.favorites) }));
+  if (req.text?.trim()) parts.push(fill("advice_wish", { text: req.text.trim() }));
+  if (images.length === 0) parts.push(fill("advice_no_photo"));
+  parts.push(fill("advice_final"));
+  return [
+    ...images.map((data): Block => ({ type: "image", source: { type: "base64", media_type: "image/jpeg", data } })),
+    { type: "text", text: parts.join("\n\n") },
+  ];
 }

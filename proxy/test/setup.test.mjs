@@ -20,10 +20,10 @@ const OLD = "old_token-BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB";
 describe("setup link: identical to Shared/SetupInvite.swift (same vectors in SetupInviteTests)", () => {
   it("encodes only unreserved characters as they are", () => {
     expect(buildSetupLink("https://kcal-budget-server.example.workers.dev", "tok_en-1.~")).toBe(
-      "kcalbudget://setup?u=https%3A%2F%2Fkcal-budget-server.example.workers.dev&t=tok_en-1.~",
+      "saucer://setup?u=https%3A%2F%2Fkcal-budget-server.example.workers.dev&t=tok_en-1.~",
     );
     expect(buildSetupLink("https://a.example/p?x=1&y=2#f", "a+b/c=d%e!*()'é")).toBe(
-      "kcalbudget://setup?u=https%3A%2F%2Fa.example%2Fp%3Fx%3D1%26y%3D2%23f&t=a%2Bb%2Fc%3Dd%25e%21%2A%28%29%27%C3%A9",
+      "saucer://setup?u=https%3A%2F%2Fa.example%2Fp%3Fx%3D1%26y%3D2%23f&t=a%2Bb%2Fc%3Dd%25e%21%2A%28%29%27%C3%A9",
     );
   });
 
@@ -232,6 +232,7 @@ describe("setup run", () => {
     const text = printed(w);
     expect(text).not.toContain(TOKEN);
     expect(text).not.toContain(encodeComponent(TOKEN));
+    expect(text).not.toContain("saucer://");
     expect(text).not.toContain("kcalbudget://");
     expect(text).not.toContain("x@y.z");
     expect(text).toMatch(/spend your Anthropic credit/);
@@ -351,7 +352,7 @@ describe("setup run", () => {
       for (const body of [{ ok: true }, { ok: true, contract: 1 }]) {
         const w = world({ health: { status: 200, body } });
         expect(await run(["--url", URL_], w.deps)).toBe(0);
-        expect(printed(w)).toContain("answers /health like a Kcal Budget server");
+        expect(printed(w)).toContain("answers /health like a Saucer server");
       }
     });
 

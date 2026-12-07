@@ -1,0 +1,1695 @@
+{
+  "comment": "Raw advice model output (\"output\" is serialized with JSON.stringify; \"text\" is used verbatim) -> the accepted advice (ranges contain kcal, picks reference existing options once, comments trimmed, nothing kept when not relevant, options beyond 30 and picks beyond 3 cut off) or \"invalid\" (the attempt fails and is retried once).",
+  "cases": [
+    {
+      "name": "valid_three_picks",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      }
+    },
+    {
+      "name": "pick_of_missing_option_dropped",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 9,
+            "comment": "neexistuje"
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      }
+    },
+    {
+      "name": "duplicate_pick_dropped",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 1,
+            "comment": "znovu"
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      }
+    },
+    {
+      "name": "range_repaired_to_contain_kcal",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 200,
+            "kcal_high": 110,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 800,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 820,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      }
+    },
+    {
+      "name": "not_relevant_clears_everything",
+      "output": {
+        "is_relevant": false,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": {
+        "is_relevant": false,
+        "options": [],
+        "picks": [],
+        "summary": ""
+      }
+    },
+    {
+      "name": "comment_trimmed",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "  Vejde se a dorovná bílkoviny.  "
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      }
+    },
+    {
+      "name": "thirty_one_options_trimmed_to_thirty",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Jídlo 1",
+            "kcal": 101,
+            "kcal_low": 91,
+            "kcal_high": 121,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 2,
+            "name": "Jídlo 2",
+            "kcal": 102,
+            "kcal_low": 92,
+            "kcal_high": 122,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Jídlo 3",
+            "kcal": 103,
+            "kcal_low": 93,
+            "kcal_high": 123,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 4,
+            "name": "Jídlo 4",
+            "kcal": 104,
+            "kcal_low": 94,
+            "kcal_high": 124,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 5,
+            "name": "Jídlo 5",
+            "kcal": 105,
+            "kcal_low": 95,
+            "kcal_high": 125,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 6,
+            "name": "Jídlo 6",
+            "kcal": 106,
+            "kcal_low": 96,
+            "kcal_high": 126,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 7,
+            "name": "Jídlo 7",
+            "kcal": 107,
+            "kcal_low": 97,
+            "kcal_high": 127,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 8,
+            "name": "Jídlo 8",
+            "kcal": 108,
+            "kcal_low": 98,
+            "kcal_high": 128,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 9,
+            "name": "Jídlo 9",
+            "kcal": 109,
+            "kcal_low": 99,
+            "kcal_high": 129,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 10,
+            "name": "Jídlo 10",
+            "kcal": 110,
+            "kcal_low": 100,
+            "kcal_high": 130,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 11,
+            "name": "Jídlo 11",
+            "kcal": 111,
+            "kcal_low": 101,
+            "kcal_high": 131,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 12,
+            "name": "Jídlo 12",
+            "kcal": 112,
+            "kcal_low": 102,
+            "kcal_high": 132,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 13,
+            "name": "Jídlo 13",
+            "kcal": 113,
+            "kcal_low": 103,
+            "kcal_high": 133,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 14,
+            "name": "Jídlo 14",
+            "kcal": 114,
+            "kcal_low": 104,
+            "kcal_high": 134,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 15,
+            "name": "Jídlo 15",
+            "kcal": 115,
+            "kcal_low": 105,
+            "kcal_high": 135,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 16,
+            "name": "Jídlo 16",
+            "kcal": 116,
+            "kcal_low": 106,
+            "kcal_high": 136,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 17,
+            "name": "Jídlo 17",
+            "kcal": 117,
+            "kcal_low": 107,
+            "kcal_high": 137,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 18,
+            "name": "Jídlo 18",
+            "kcal": 118,
+            "kcal_low": 108,
+            "kcal_high": 138,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 19,
+            "name": "Jídlo 19",
+            "kcal": 119,
+            "kcal_low": 109,
+            "kcal_high": 139,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 20,
+            "name": "Jídlo 20",
+            "kcal": 120,
+            "kcal_low": 110,
+            "kcal_high": 140,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 21,
+            "name": "Jídlo 21",
+            "kcal": 121,
+            "kcal_low": 111,
+            "kcal_high": 141,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 22,
+            "name": "Jídlo 22",
+            "kcal": 122,
+            "kcal_low": 112,
+            "kcal_high": 142,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 23,
+            "name": "Jídlo 23",
+            "kcal": 123,
+            "kcal_low": 113,
+            "kcal_high": 143,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 24,
+            "name": "Jídlo 24",
+            "kcal": 124,
+            "kcal_low": 114,
+            "kcal_high": 144,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 25,
+            "name": "Jídlo 25",
+            "kcal": 125,
+            "kcal_low": 115,
+            "kcal_high": 145,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 26,
+            "name": "Jídlo 26",
+            "kcal": 126,
+            "kcal_low": 116,
+            "kcal_high": 146,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 27,
+            "name": "Jídlo 27",
+            "kcal": 127,
+            "kcal_low": 117,
+            "kcal_high": 147,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 28,
+            "name": "Jídlo 28",
+            "kcal": 128,
+            "kcal_low": 118,
+            "kcal_high": 148,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 29,
+            "name": "Jídlo 29",
+            "kcal": 129,
+            "kcal_low": 119,
+            "kcal_high": 149,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 30,
+            "name": "Jídlo 30",
+            "kcal": 130,
+            "kcal_low": 120,
+            "kcal_high": 150,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 31,
+            "name": "Jídlo 31",
+            "kcal": 131,
+            "kcal_low": 121,
+            "kcal_high": 151,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Jídlo 1",
+            "kcal": 101,
+            "kcal_low": 91,
+            "kcal_high": 121,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 2,
+            "name": "Jídlo 2",
+            "kcal": 102,
+            "kcal_low": 92,
+            "kcal_high": 122,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Jídlo 3",
+            "kcal": 103,
+            "kcal_low": 93,
+            "kcal_high": 123,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 4,
+            "name": "Jídlo 4",
+            "kcal": 104,
+            "kcal_low": 94,
+            "kcal_high": 124,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 5,
+            "name": "Jídlo 5",
+            "kcal": 105,
+            "kcal_low": 95,
+            "kcal_high": 125,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 6,
+            "name": "Jídlo 6",
+            "kcal": 106,
+            "kcal_low": 96,
+            "kcal_high": 126,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 7,
+            "name": "Jídlo 7",
+            "kcal": 107,
+            "kcal_low": 97,
+            "kcal_high": 127,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 8,
+            "name": "Jídlo 8",
+            "kcal": 108,
+            "kcal_low": 98,
+            "kcal_high": 128,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 9,
+            "name": "Jídlo 9",
+            "kcal": 109,
+            "kcal_low": 99,
+            "kcal_high": 129,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 10,
+            "name": "Jídlo 10",
+            "kcal": 110,
+            "kcal_low": 100,
+            "kcal_high": 130,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 11,
+            "name": "Jídlo 11",
+            "kcal": 111,
+            "kcal_low": 101,
+            "kcal_high": 131,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 12,
+            "name": "Jídlo 12",
+            "kcal": 112,
+            "kcal_low": 102,
+            "kcal_high": 132,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 13,
+            "name": "Jídlo 13",
+            "kcal": 113,
+            "kcal_low": 103,
+            "kcal_high": 133,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 14,
+            "name": "Jídlo 14",
+            "kcal": 114,
+            "kcal_low": 104,
+            "kcal_high": 134,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 15,
+            "name": "Jídlo 15",
+            "kcal": 115,
+            "kcal_low": 105,
+            "kcal_high": 135,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 16,
+            "name": "Jídlo 16",
+            "kcal": 116,
+            "kcal_low": 106,
+            "kcal_high": 136,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 17,
+            "name": "Jídlo 17",
+            "kcal": 117,
+            "kcal_low": 107,
+            "kcal_high": 137,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 18,
+            "name": "Jídlo 18",
+            "kcal": 118,
+            "kcal_low": 108,
+            "kcal_high": 138,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 19,
+            "name": "Jídlo 19",
+            "kcal": 119,
+            "kcal_low": 109,
+            "kcal_high": 139,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 20,
+            "name": "Jídlo 20",
+            "kcal": 120,
+            "kcal_low": 110,
+            "kcal_high": 140,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 21,
+            "name": "Jídlo 21",
+            "kcal": 121,
+            "kcal_low": 111,
+            "kcal_high": 141,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 22,
+            "name": "Jídlo 22",
+            "kcal": 122,
+            "kcal_low": 112,
+            "kcal_high": 142,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 23,
+            "name": "Jídlo 23",
+            "kcal": 123,
+            "kcal_low": 113,
+            "kcal_high": 143,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 24,
+            "name": "Jídlo 24",
+            "kcal": 124,
+            "kcal_low": 114,
+            "kcal_high": 144,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 25,
+            "name": "Jídlo 25",
+            "kcal": 125,
+            "kcal_low": 115,
+            "kcal_high": 145,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 26,
+            "name": "Jídlo 26",
+            "kcal": 126,
+            "kcal_low": 116,
+            "kcal_high": 146,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 27,
+            "name": "Jídlo 27",
+            "kcal": 127,
+            "kcal_low": 117,
+            "kcal_high": 147,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 28,
+            "name": "Jídlo 28",
+            "kcal": 128,
+            "kcal_low": 118,
+            "kcal_high": 148,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 29,
+            "name": "Jídlo 29",
+            "kcal": 129,
+            "kcal_low": 119,
+            "kcal_high": 149,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          },
+          {
+            "id": 30,
+            "name": "Jídlo 30",
+            "kcal": 130,
+            "kcal_low": 120,
+            "kcal_high": 150,
+            "protein_g": 10,
+            "carbs_g": 30,
+            "fat_g": 10,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [],
+        "summary": "Nejlíp se vejde steak."
+      }
+    },
+    {
+      "name": "four_picks_trimmed_to_three",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          },
+          {
+            "option_id": 2,
+            "comment": "x"
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      }
+    },
+    {
+      "name": "negative_kcal_invalid",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": -5,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "duplicate_option_ids_invalid",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 1,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "unknown_basis_invalid",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "label"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "fractional_id_invalid",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1.5,
+            "name": "Kuřecí steak, grilovaná zelenina",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "blank_name_invalid",
+      "output": {
+        "is_relevant": true,
+        "options": [
+          {
+            "id": 1,
+            "name": "  ",
+            "kcal": 480,
+            "kcal_low": 420,
+            "kcal_high": 560,
+            "protein_g": 42,
+            "carbs_g": 18,
+            "fat_g": 24,
+            "basis": "menu_printed"
+          },
+          {
+            "id": 2,
+            "name": "Hovězí vývar",
+            "kcal": 150,
+            "kcal_low": 110,
+            "kcal_high": 200,
+            "protein_g": 9,
+            "carbs_g": 10,
+            "fat_g": 6,
+            "basis": "estimate"
+          },
+          {
+            "id": 3,
+            "name": "Svíčková, 4 knedlíky",
+            "kcal": 820,
+            "kcal_low": 700,
+            "kcal_high": 950,
+            "protein_g": 38,
+            "carbs_g": 90,
+            "fat_g": 32,
+            "basis": "estimate"
+          }
+        ],
+        "picks": [
+          {
+            "option_id": 1,
+            "comment": "Vejde se a dorovná bílkoviny."
+          },
+          {
+            "option_id": 2,
+            "comment": "Malé a teplé."
+          },
+          {
+            "option_id": 3,
+            "comment": "Se dvěma knedlíky ušetříš asi 150 kcal."
+          }
+        ],
+        "summary": "Nejlíp se vejde steak."
+      },
+      "expected": "invalid"
+    },
+    {
+      "name": "not_json_invalid",
+      "text": "Tady jsou tipy: steak",
+      "expected": "invalid"
+    }
+  ]
+}

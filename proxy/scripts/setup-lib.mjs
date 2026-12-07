@@ -17,7 +17,8 @@ export const SMOKE_MEAL = "2 vejce";
 
 // ---- Setup link: must match Shared/SetupInvite.swift byte for byte ----
 
-const URL_SCHEME = "kcalbudget";
+// saucer is the scheme since the Saucer rename; the app still accepts kcalbudget:// links.
+const URL_SCHEME = "saucer";
 const LINK_HOST = "setup";
 const MAX_URL_LENGTH = 512;
 const MAX_TOKEN_LENGTH = 512;
@@ -36,7 +37,7 @@ export function encodeComponent(text) {
   return out;
 }
 
-/** kcalbudget://setup?u=<url>&t=<token>, with SetupInvite's validation; throws when the app would reject it. */
+/** saucer://setup?u=<url>&t=<token>, with SetupInvite's validation; throws when the app would reject it. */
 export function buildSetupLink(proxyURL, token) {
   const url = proxyURL.trim();
   const t = token.trim();
@@ -63,7 +64,7 @@ export const USAGE = `Usage: node scripts/setup.mjs [--name <worker-name>] [--ro
   --name     Cloudflare Worker name (default ${DEFAULT_NAME}). Lowercase letters, digits, dashes.
   --rotate   Make a new access token. Every phone then needs the new setup link.
   --url      This Worker's https://<name>.<subdomain>.workers.dev address. Only needed when
-             setup cannot tell on its own that an existing Worker is a Kcal Budget server.
+             setup cannot tell on its own that an existing Worker is a Saucer server.
   --show-qr  Also print the QR code in this terminal. Off by default: the QR code is the
              credential, and terminals can be recorded. It is always saved as a PNG file.
 
@@ -317,12 +318,12 @@ export async function run(argv, deps) {
     const remembered = account !== null && state.account === account ? [state.url] : [];
     const proof = await proveOwnership({ name, missing, names, state, urls: [args.url, ...remembered], account }, deps);
     if (!proof) {
-      say(`A Worker called "${name}" already exists in your Cloudflare account, and setup cannot confirm that it is a Kcal Budget server`);
+      say(`A Worker called "${name}" already exists in your Cloudflare account, and setup cannot confirm that it is a Saucer server`);
       say("(this computer has no setup file for it, it has been deployed before, and it does not answer /health like this server).");
       say("Nothing was changed.");
       say("- If it is a different Worker, pick another name:");
       say(`    node scripts/setup.mjs --name ${name}-kcal`);
-      say("- If it is your Kcal Budget server, run setup again with its address (Cloudflare dashboard > Workers):");
+      say("- If it is your Saucer server, run setup again with its address (Cloudflare dashboard > Workers):");
       say(`    node scripts/setup.mjs --name ${name} --url https://${name}.<your-subdomain>.workers.dev`);
       say(`- Only if you created it yourself a moment ago and nothing else uses it: npx wrangler delete --name ${name}, then run setup again.`);
       throw new Stop(1);
@@ -332,7 +333,7 @@ export async function run(argv, deps) {
         new: "No Worker with this name yet: setup creates it.",
         state: "This computer set up this Worker before.",
         "no-deployments": "The Worker has nothing deployed yet.",
-        health: "The Worker answers /health like a Kcal Budget server.",
+        health: "The Worker answers /health like a Saucer server.",
       }[proof],
     );
 
@@ -404,7 +405,7 @@ export async function run(argv, deps) {
     say("Done. The setup link and its QR code are saved on this computer only:");
     say(`  ${linkPath}`);
     say(`  ${pngPath}`);
-    say("Open the PNG on this computer and scan it with the iPhone camera (Kcal Budget installed).");
+    say("Open the PNG on this computer and scan it with the iPhone camera (Saucer installed).");
     if (args.showQr) {
       say("QR code (--show-qr):");
       deps.out(await deps.qrTerminal(link));

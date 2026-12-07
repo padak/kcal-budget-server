@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Sets up (or updates) your own Kcal Budget server on Cloudflare Workers and makes the setup
+// Sets up (or updates) your own Saucer server on Cloudflare Workers and makes the setup
 // link + QR code for the iPhone app. Safe to re-run. Run inside proxy/ after `npm ci`:
 //
 //   node scripts/setup.mjs [--name <worker-name>] [--rotate] [--url <address>] [--show-qr]

@@ -38,3 +38,9 @@ export const post = (body: unknown, token: string | null = "secret-token", raw?:
 /** Contract 2: the one clause added to the system prompt for photos attached to a sentence correction. */
 export const CORRECTION_PHOTOS_CLAUSE =
   " Photos added with a correction are evidence for it: read nutrition label values as printed (no margin) and apply the amount stated in the correction.";
+
+/** Contract 3 logs water, tea and black coffee at 0 kcal instead of rejecting them (same pin in Tests/AIContractTests.swift). */
+export const DRINKS_RULE_V1 =
+  "Water, tea and black coffee are 0 kcal; if the input contains only such drinks, return is_food false.";
+export const DRINKS_RULE_V3 =
+  "Water, tea and black coffee are 0 kcal and still count as food: if the input contains only such drinks, return is_food true with each drink as an item (a few kcal when milk or sugar is mentioned) and confidence high.";

@@ -8,14 +8,16 @@ preview_urls = false
 # Provider layer is swappable: change MODEL to switch models.
 # EFFORT trades quality for latency (target: < 15 s per photo).
 [vars]
-MODEL = "claude-opus-5-5"
+# Sonnet 5.5 since 2026-12-06: on public food photos with measured values it was more
+# accurate on kcal than Opus 5.5 (less overestimation) at half the price and ~1 s faster.
+MODEL = "claude-sonnet-5-5"
 EFFORT = "low"
-# Prices in USD per million tokens (Claude Opus 5.5, 5-minute cache writes).
+# Prices in USD per million tokens (Claude Sonnet 5.5, 5-minute cache writes).
 # Used to cost every request; the worker answers 500 when one is missing.
-PRICE_INPUT_PER_MTOK = "4"
-PRICE_OUTPUT_PER_MTOK = "20"
-PRICE_CACHE_READ_PER_MTOK = "0.2"
-PRICE_CACHE_WRITE_PER_MTOK = "5"
+PRICE_INPUT_PER_MTOK = "2"
+PRICE_OUTPUT_PER_MTOK = "10"
+PRICE_CACHE_READ_PER_MTOK = "0.1"
+PRICE_CACHE_WRITE_PER_MTOK = "2.5"
 
 # Workers Logs: keeps the one-line JSON log of every estimate (no user content).
 [observability]

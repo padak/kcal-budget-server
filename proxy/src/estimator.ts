@@ -1,10 +1,14 @@
 import Anthropic from "@anthropic-ai/sdk";
-import { buildUserContent, SYSTEM_PROMPT } from "./prompt";
+import { ADVICE_PROMPT, buildAdviseContent, buildUserContent, SYSTEM_PROMPT } from "./prompt";
 import type { UsageMeter } from "./cost";
 import {
+  acceptAdviceOutput,
   acceptModelOutput,
+  ADVICE_JSON_SCHEMA,
   ESTIMATE_JSON_SCHEMA,
   isLeftoversRequest,
+  type Advice,
+  type AdviseRequest,
   type Estimate,
   type EstimateRequest,
 } from "./schema";
@@ -13,6 +17,11 @@ import {
 export interface Estimator {
   /** `meter` collects the token usage of every model call, also when the estimate fails. */
   estimate(req: EstimateRequest, meter?: UsageMeter): Promise<Estimate>;
+}
+
+/** Advice requests (contract 3), same provider layer and error classes. */
+export interface Adviser {
+  advise(req: AdviseRequest, meter?: UsageMeter): Promise<Advice>;
 }
 
 /** Model refused or produced invalid output twice -> HTTP 422. */
@@ -42,11 +51,27 @@ export interface AnthropicEstimatorConfig {
 }
 
 const MAX_TOKENS = 4000;
+/** A long menu answer is bigger than one plate. */
+const ADVICE_MAX_TOKENS = 6000;
+/**
+ * A 30-dish menu takes 16-21 s on the first attempt (measured 2026-12-07); 28 s leaves room
+ * for the one retry within the app's 30 s timeout. Estimates keep 25 s.
+ */
+const ADVICE_TIMEOUT_MS = 28_000;
 const MAX_ATTEMPTS = 2; // validate, retry once, then give up
 /** A retry that cannot finish before the deadline only turns a 422 into a 504. */
 const MIN_RETRY_BUDGET_MS = 8_000;
 
-export class AnthropicEstimator implements Estimator {
+interface ModelCall {
+  system: string;
+  schema: object;
+  maxTokens: number;
+  content: ReturnType<typeof buildUserContent>;
+  /** Overall deadline for all attempts of this call. */
+  timeoutMs: number;
+}
+
+export class AnthropicEstimator implements Estimator, Adviser {
   private client: Pick<Anthropic, "beta">;
 
   constructor(private cfg: AnthropicEstimatorConfig) {
@@ -54,9 +79,30 @@ export class AnthropicEstimator implements Estimator {
     this.client = cfg.client ?? new Anthropic({ apiKey: cfg.apiKey, maxRetries: 0 });
   }
 
-  async estimate(req: EstimateRequest, meter?: UsageMeter): Promise<Estimate> {
+  estimate(req: EstimateRequest, meter?: UsageMeter): Promise<Estimate> {
+    // Leftovers plausibility is checked inside accept, so an implausible answer gets
+    // the same one retry as invalid output.
+    const leftoversOf = isLeftoversRequest(req) ? req.previous_estimate : undefined;
+    return this.run(
+      { system: SYSTEM_PROMPT, schema: ESTIMATE_JSON_SCHEMA, maxTokens: MAX_TOKENS, content: buildUserContent(req), timeoutMs: this.cfg.timeoutMs ?? 25_000 },
+      (text) => acceptModelOutput(text, leftoversOf),
+      meter,
+    );
+  }
+
+  advise(req: AdviseRequest, meter?: UsageMeter): Promise<Advice> {
+    return this.run(
+      { system: ADVICE_PROMPT, schema: ADVICE_JSON_SCHEMA, maxTokens: ADVICE_MAX_TOKENS, content: buildAdviseContent(req),
+        timeoutMs: this.cfg.timeoutMs ?? ADVICE_TIMEOUT_MS },
+      acceptAdviceOutput,
+      meter,
+    );
+  }
+
+  /** One request type: at most two attempts within the deadline; `accept` turns the text into the result or null (retry). */
+  private async run<T>(call: ModelCall, accept: (text: string) => T | null, meter?: UsageMeter): Promise<T> {
     const now = this.cfg.now ?? Date.now;
-    const timeoutMs = this.cfg.timeoutMs ?? 25_000;
+    const timeoutMs = call.timeoutMs;
     const deadline = now() + timeoutMs;
     const controller = new AbortController();
     let timedOut = false;
@@ -70,14 +116,11 @@ export class AnthropicEstimator implements Estimator {
         if (attempt > 1 && deadline - now() < MIN_RETRY_BUDGET_MS) {
           throw new InvalidModelOutputError("invalid output, no time left to retry");
         }
-        const result = await this.callModel(req, controller.signal, meter);
+        const result = await this.callModel(call, controller.signal, meter);
         if (result.kind === "refusal") throw new InvalidModelOutputError("refusal");
         if (result.kind === "text") {
-          // Leftovers plausibility is checked inside, so an implausible answer gets
-          // the same one retry as invalid output.
-          const leftoversOf = isLeftoversRequest(req) ? req.previous_estimate : undefined;
-          const estimate = acceptModelOutput(result.text, leftoversOf);
-          if (estimate) return estimate;
+          const accepted = accept(result.text);
+          if (accepted) return accepted;
         }
         // invalid: loop retries once
       }
@@ -99,19 +142,19 @@ export class AnthropicEstimator implements Estimator {
   }
 
   private async callModel(
-    req: EstimateRequest,
+    call: ModelCall,
     signal: AbortSignal,
     meter?: UsageMeter,
   ): Promise<{ kind: "text"; text: string } | { kind: "refusal" } | { kind: "invalid" }> {
-    // No `thinking`, temperature or prefill: Opus 5.5 runs adaptive thinking on its own.
+    // No `thinking`, temperature or prefill: the model runs adaptive thinking on its own.
     const params = {
       model: this.cfg.model,
-      max_tokens: MAX_TOKENS,
-      system: [{ type: "text", text: SYSTEM_PROMPT, cache_control: { type: "ephemeral" } }],
-      messages: [{ role: "user", content: buildUserContent(req) }],
+      max_tokens: call.maxTokens,
+      system: [{ type: "text", text: call.system, cache_control: { type: "ephemeral" } }],
+      messages: [{ role: "user", content: call.content }],
       output_config: {
         effort: this.cfg.effort,
-        format: { type: "json_schema", schema: ESTIMATE_JSON_SCHEMA },
+        format: { type: "json_schema", schema: call.schema },
       },
       // Server-side refusal fallback.
       betas: ["server-side-fallback-2026-07-01"],

@@ -1,0 +1,291 @@
+{
+  "comment": "Advice request (wire JSON, as the app sends it to /v1/advise) -> the user-message content blocks sent to the model, in order. Images are base64 JPEG; the vectors use short placeholders. \"invalid\": the proxy rejects the request (HTTP 400); the Swift port throws invalidRequest.",
+  "cases": [
+    {
+      "name": "photo_and_text_cs",
+      "request": {
+        "logged_at": "2026-12-07T12:10:00+01:00",
+        "language": "cs",
+        "favorites": [
+          {
+            "id": "f1",
+            "name": "Kuřecí salát",
+            "description": "",
+            "kcal": 420,
+            "protein_g": 35,
+            "carbs_g": 20,
+            "fat_g": 18
+          }
+        ],
+        "budget_kcal": 1800,
+        "eaten_kcal": 1160,
+        "remaining_kcal": 640,
+        "protein_goal_g": 150,
+        "remaining_protein_g": 38,
+        "images_base64": [
+          "MENU1"
+        ],
+        "text": "  mám hlad, chci něco menšího ",
+        "week_avg_kcal": 1850,
+        "week_avg_budget_kcal": 1800
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "MENU1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Output language: Czech\n\nLogged at (local time with offset): 2026-12-07T12:10:00+01:00\n\nToday: budget 1800 kcal, eaten 1160 kcal, remaining 640 kcal (negative means over budget).\n\nProtein goal 150 g, remaining 38 g.\n\nLast 7 days: average 1850 kcal a day against an average budget of 1800 kcal.\n\nUser favorites (JSON):\n[{\"id\":\"f1\",\"name\":\"Kuřecí salát\",\"description\":\"\",\"kcal\":420,\"protein_g\":35,\"carbs_g\":20,\"fat_g\":18}]\n\nWhat the user wrote:\nmám hlad, chci něco menšího\n\nReturn the advice JSON now."
+        }
+      ]
+    },
+    {
+      "name": "two_photos_no_text_en",
+      "request": {
+        "logged_at": "2026-12-07T12:10:00+01:00",
+        "language": "en",
+        "favorites": [],
+        "budget_kcal": 1800,
+        "eaten_kcal": 1160,
+        "remaining_kcal": 640,
+        "protein_goal_g": 150,
+        "remaining_protein_g": 38,
+        "images_base64": [
+          "FRIDGE1",
+          "FRIDGE2"
+        ]
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "FRIDGE1"
+          }
+        },
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "FRIDGE2"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Output language: English\n\nLogged at (local time with offset): 2026-12-07T12:10:00+01:00\n\nToday: budget 1800 kcal, eaten 1160 kcal, remaining 640 kcal (negative means over budget).\n\nProtein goal 150 g, remaining 38 g.\n\nUser favorites (JSON):\n[]\n\nReturn the advice JSON now."
+        }
+      ]
+    },
+    {
+      "name": "text_only",
+      "request": {
+        "logged_at": "2026-12-07T12:10:00+01:00",
+        "language": "cs",
+        "favorites": [],
+        "budget_kcal": 1800,
+        "eaten_kcal": 1160,
+        "remaining_kcal": 640,
+        "protein_goal_g": 150,
+        "remaining_protein_g": 38,
+        "text": "Jsem na benzínce"
+      },
+      "expected_blocks": [
+        {
+          "type": "text",
+          "text": "Output language: Czech\n\nLogged at (local time with offset): 2026-12-07T12:10:00+01:00\n\nToday: budget 1800 kcal, eaten 1160 kcal, remaining 640 kcal (negative means over budget).\n\nProtein goal 150 g, remaining 38 g.\n\nUser favorites (JSON):\n[]\n\nWhat the user wrote:\nJsem na benzínce\n\nNo photo is attached; advise from the text only (typical options of the place described).\n\nReturn the advice JSON now."
+        }
+      ]
+    },
+    {
+      "name": "no_protein_goal",
+      "request": {
+        "logged_at": "2026-12-07T12:10:00+01:00",
+        "language": "cs",
+        "favorites": [],
+        "budget_kcal": 1800,
+        "eaten_kcal": 1160,
+        "remaining_kcal": 640,
+        "images_base64": [
+          "MENU1"
+        ]
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "MENU1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Output language: Czech\n\nLogged at (local time with offset): 2026-12-07T12:10:00+01:00\n\nToday: budget 1800 kcal, eaten 1160 kcal, remaining 640 kcal (negative means over budget).\n\nNo protein goal: rank by kcal and the user's wish.\n\nUser favorites (JSON):\n[]\n\nReturn the advice JSON now."
+        }
+      ]
+    },
+    {
+      "name": "over_budget_negative_remaining",
+      "request": {
+        "logged_at": "2026-12-07T12:10:00+01:00",
+        "language": "cs",
+        "favorites": [],
+        "budget_kcal": 1800,
+        "eaten_kcal": 2132,
+        "remaining_kcal": -332,
+        "protein_goal_g": 150,
+        "remaining_protein_g": 0,
+        "images_base64": [
+          "MENU1"
+        ]
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "MENU1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Output language: Czech\n\nLogged at (local time with offset): 2026-12-07T12:10:00+01:00\n\nToday: budget 1800 kcal, eaten 2132 kcal, remaining -332 kcal (negative means over budget).\n\nProtein goal 150 g, remaining 0 g.\n\nUser favorites (JSON):\n[]\n\nReturn the advice JSON now."
+        }
+      ]
+    },
+    {
+      "name": "week_average_needs_both",
+      "request": {
+        "logged_at": "2026-12-07T12:10:00+01:00",
+        "language": "cs",
+        "favorites": [],
+        "budget_kcal": 1800,
+        "eaten_kcal": 1160,
+        "remaining_kcal": 640,
+        "protein_goal_g": 150,
+        "remaining_protein_g": 38,
+        "images_base64": [
+          "MENU1"
+        ],
+        "week_avg_kcal": 1700
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "MENU1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Output language: Czech\n\nLogged at (local time with offset): 2026-12-07T12:10:00+01:00\n\nToday: budget 1800 kcal, eaten 1160 kcal, remaining 640 kcal (negative means over budget).\n\nProtein goal 150 g, remaining 38 g.\n\nUser favorites (JSON):\n[]\n\nReturn the advice JSON now."
+        }
+      ]
+    },
+    {
+      "name": "unknown_language_falls_back_to_czech",
+      "request": {
+        "logged_at": "2026-12-07T12:10:00+01:00",
+        "language": "de",
+        "favorites": [],
+        "budget_kcal": 1800,
+        "eaten_kcal": 1160,
+        "remaining_kcal": 640,
+        "protein_goal_g": 150,
+        "remaining_protein_g": 38,
+        "images_base64": [
+          "MENU1"
+        ]
+      },
+      "expected_blocks": [
+        {
+          "type": "image",
+          "source": {
+            "type": "base64",
+            "media_type": "image/jpeg",
+            "data": "MENU1"
+          }
+        },
+        {
+          "type": "text",
+          "text": "Output language: Czech\n\nLogged at (local time with offset): 2026-12-07T12:10:00+01:00\n\nToday: budget 1800 kcal, eaten 1160 kcal, remaining 640 kcal (negative means over budget).\n\nProtein goal 150 g, remaining 38 g.\n\nUser favorites (JSON):\n[]\n\nReturn the advice JSON now."
+        }
+      ]
+    },
+    {
+      "name": "no_photo_and_blank_text_invalid",
+      "request": {
+        "logged_at": "2026-12-07T12:10:00+01:00",
+        "language": "cs",
+        "favorites": [],
+        "budget_kcal": 1800,
+        "eaten_kcal": 1160,
+        "remaining_kcal": 640,
+        "protein_goal_g": 150,
+        "remaining_protein_g": 38,
+        "text": "   "
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "five_photos_invalid",
+      "request": {
+        "logged_at": "2026-12-07T12:10:00+01:00",
+        "language": "cs",
+        "favorites": [],
+        "budget_kcal": 1800,
+        "eaten_kcal": 1160,
+        "remaining_kcal": 640,
+        "protein_goal_g": 150,
+        "remaining_protein_g": 38,
+        "images_base64": [
+          "A",
+          "B",
+          "C",
+          "D",
+          "E"
+        ]
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "missing_budget_invalid",
+      "request": {
+        "logged_at": "2026-12-07T12:10:00+01:00",
+        "language": "cs",
+        "favorites": [],
+        "eaten_kcal": 1160,
+        "remaining_kcal": 640,
+        "protein_goal_g": 150,
+        "remaining_protein_g": 38,
+        "text": "x"
+      },
+      "expected_blocks": "invalid"
+    },
+    {
+      "name": "fractional_kcal_invalid",
+      "request": {
+        "logged_at": "2026-12-07T12:10:00+01:00",
+        "language": "cs",
+        "favorites": [],
+        "budget_kcal": 1800,
+        "eaten_kcal": 1160,
+        "remaining_kcal": 640.5,
+        "protein_goal_g": 150,
+        "remaining_protein_g": 38,
+        "text": "x"
+      },
+      "expected_blocks": "invalid"
+    }
+  ]
+}
