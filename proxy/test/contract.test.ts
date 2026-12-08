@@ -28,12 +28,12 @@ const vectors = (file: string) => JSON.parse(read(`vectors/${file}`).toString("u
  * bump ai-contract/VERSION when the semantics change, then update both pins.
  */
 const PINNED: Record<string, string> = {
-  VERSION: "1121cfccd5913f0a63fec40a6ffd44ea64f9dc135c66634ba001d10bcf4302a2",
+  VERSION: "7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d",
   "system-prompt.txt": "7aac8d13cbe6c75905bd5d140d75a36e0abea07f044b7e773f968adb315540ac",
-  "texts.json": "b52cab5410f3b5d5d7c21b03f90084ff2ac1a81ca4798cff7651378d222b9d5f",
+  "texts.json": "8d24c53ea8aeea6380a8b0a11369a18f42249edfe64b242343dd441498f31c05",
   "estimate.schema.json": "56f25edb3afc578ced3ba5b20272c692b6370f699d96c8a4cae7c4e802eb258d",
-  "advice-prompt.txt": "5e67aaee0ad5f2bf18737d8711bacc4fbb010fbe797ea22e241848a63461a1d8",
-  "advice.schema.json": "1aceed52e66ee2be3e60ace3657b18af36c9a4b4b3b4a2d786995d41a4ff6f92",
+  "advice-prompt.txt": "34a0245eee697bba103f6dc5ff5dc549a295a23b1ee7071b80e30bf2fb3161be",
+  "advice.schema.json": "c120c7456d2a01e4a05f7cec33407127fc5659375ff886b0a89a865e63cf43a6",
 };
 
 describe("ai-contract: the proxy's copy is current", () => {

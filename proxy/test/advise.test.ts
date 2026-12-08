@@ -10,7 +10,7 @@ const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
 
 const advice: Advice = {
   is_relevant: true,
-  options: [{ id: 1, name: "Hovězí vývar", kcal: 150, kcal_low: 110, kcal_high: 200, protein_g: 9, carbs_g: 10, fat_g: 6, basis: "estimate" }],
+  options: [{ id: 1, name: "Hovězí vývar", kcal: 150, kcal_low: 110, kcal_high: 200, protein_g: 9, carbs_g: 10, fat_g: 6, basis: "estimate", conflicts: [] }],
   picks: [{ option_id: 1, comment: "Malé a teplé." }],
   summary: "",
 };

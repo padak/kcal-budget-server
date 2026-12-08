@@ -109,6 +109,12 @@ export function buildAdviseContent(req: AdviseRequest): Block[] {
     parts.push(fill("advice_week", { average: req.week_avg_kcal, budget: req.week_avg_budget_kcal }));
   }
   parts.push(fill("favorites", { json: JSON.stringify(req.favorites) }));
+  const allergens = req.allergens ?? [];
+  if (allergens.length > 0 || req.diet !== null) {
+    parts.push(fill("advice_restrictions", { allergens: JSON.stringify(allergens), diet: req.diet ?? "all" }));
+  }
+  if (req.avoid?.trim()) parts.push(fill("advice_avoid", { text: req.avoid.trim() }));
+  if ((req.meal_goals ?? []).length > 0) parts.push(fill("advice_meal_goals", { goals: JSON.stringify(req.meal_goals) }));
   if (req.text?.trim()) parts.push(fill("advice_wish", { text: req.text.trim() }));
   if (images.length === 0) parts.push(fill("advice_no_photo"));
   parts.push(fill("advice_final"));

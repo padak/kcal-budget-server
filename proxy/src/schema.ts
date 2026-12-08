@@ -6,7 +6,7 @@ import ESTIMATE_SCHEMA_FILE from "../../ai-contract/estimate.schema.json";
  * Version of the shared AI contract (ai-contract/VERSION) this code implements.
  * test/contract.test.ts fails when the file moves on without this code.
  */
-export const CONTRACT_VERSION = 3;
+export const CONTRACT_VERSION = 4;
 
 // ---- Estimate (spec 5.2, mirrors Shared/Estimate.swift) ----
 
@@ -306,6 +306,12 @@ export const AdviseRequestSchema = z
     remaining_protein_g: wholeKcal.nonnegative().nullish().transform((v) => v ?? null),
     week_avg_kcal: wholeKcal.nonnegative().nullish().transform((v) => v ?? null),
     week_avg_budget_kcal: wholeKcal.nonnegative().nullish().transform((v) => v ?? null),
+    // Contract 4, "Strava a alergie". Plain strings, not enums: values a newer app adds must not
+    // make this server answer 422. Absent or empty means the user set nothing.
+    allergens: z.array(z.string().min(1).max(40)).max(20).optional(),
+    diet: z.string().min(1).max(40).nullish().transform((v) => v ?? null),
+    avoid: z.string().max(300).nullish().transform((v) => v ?? null),
+    meal_goals: z.array(z.string().min(1).max(40)).max(10).optional(),
   })
   .superRefine((r, ctx) => {
     if ((r.images_base64?.length ?? 0) === 0 && !r.text?.trim()) {
@@ -327,6 +333,9 @@ const AdviceOptionSchema = z.object({
   carbs_g: num,
   fat_g: num,
   basis: z.enum(["menu_printed", "estimate"]),
+  // What clashes with the user's allergies, diet or avoided foods; required so a missing list is
+  // a schema violation (retry), never read as "no conflicts".
+  conflicts: z.array(z.string()),
 });
 
 export const AdviceSchema = z.object({
@@ -344,8 +353,8 @@ export const ADVICE_JSON_SCHEMA: object = ADVICE_SCHEMA_FILE;
 /**
  * The model's advice text -> the accepted advice, or null when the attempt is invalid
  * (not JSON, schema violation, duplicate option ids). Options beyond 30 and picks beyond 3
- * are cut off, ranges are widened to contain the estimate, picks that name a missing or
- * already picked option are dropped, comments are trimmed, and an answer that is not
+ * are cut off, ranges are widened to contain the estimate, conflicts are trimmed, picks that name
+ * a missing, conflicting or already picked option are dropped, comments are trimmed, and an answer that is not
  * relevant keeps nothing.
  */
 export function acceptAdviceOutput(text: string): Advice | null {
@@ -367,11 +376,17 @@ export function acceptAdviceOutput(text: string): Advice | null {
   const options = a.options.map((o) => {
     const low = Math.min(o.kcal_low, o.kcal_high, o.kcal);
     const high = Math.max(o.kcal_low, o.kcal_high, o.kcal);
-    return { ...o, kcal_low: low, kcal_high: high };
+    const conflicts = o.conflicts.map((c) => c.trim()).filter((c) => c.length > 0);
+    return { ...o, kcal_low: low, kcal_high: high, conflicts };
   });
+  // A conflicting option is never recommended, whatever the model picked (owner's rule: listed
+  // with its tag, never among the picks).
+  const conflicting = new Set(options.filter((o) => o.conflicts.length > 0).map((o) => o.id));
+  // The summary may praise a dish the model picked against the rule: drop it with that pick.
+  const pickedConflict = a.picks.some((p) => conflicting.has(p.option_id));
   const picked = new Set<number>();
   const picks = a.picks
-    .filter((p) => ids.has(p.option_id) && !picked.has(p.option_id) && picked.add(p.option_id))
+    .filter((p) => ids.has(p.option_id) && !conflicting.has(p.option_id) && !picked.has(p.option_id) && picked.add(p.option_id))
     .map((p) => ({ option_id: p.option_id, comment: p.comment.trim() }));
-  return { is_relevant: true, options, picks, summary: a.summary.trim() };
+  return { is_relevant: true, options, picks, summary: pickedConflict ? "" : a.summary.trim() };
 }
